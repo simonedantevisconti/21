@@ -1,0 +1,43 @@
+.cards-test {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+.cards-test > h1 {
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.cards-test-section {
+  margin-top: 32px;
+}
+
+.cards-test-section h2 {
+  margin-bottom: 20px;
+  color: var(--color-pink);
+}
+
+.cards-test-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 16px;
+}
+
+.cards-test-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cards-test-item span {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .cards-test-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+}

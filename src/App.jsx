@@ -2,6 +2,7 @@ import { Routes, Route, Link } from "react-router-dom";
 
 import DefaultLayout from "./layout/DefaultLayout";
 import Homepage from "./pages/Homepage";
+import CardsTestPage from "./pages/CardsTestPage";
 
 function ComingSoon({ title }) {
   return (
@@ -50,6 +51,10 @@ export default function App() {
           path="impostazioni"
           element={<ComingSoon title="Impostazioni" />}
         />
+
+        {/* Rotta temporanea di test */}
+
+        <Route path="test-cards" element={<CardsTestPage />} />
 
         <Route path="*" element={<NotFound />} />
       </Route>
