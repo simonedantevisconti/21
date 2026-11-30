@@ -1,6 +1,7 @@
 import PlayingCard from "./PlayingCard";
 import CountingExample from "./CountingExample";
 import DeckShoe from "./DeckShoe";
+import TrueCountTheory from "./TrueCountTheory";
 
 import { RANKS, getCard } from "../data/cards";
 
@@ -206,6 +207,8 @@ export default function CountingTheory({ systemId, onStart }) {
           </p>
         </div>
       </section>
+
+      <TrueCountTheory systemId={systemId} />
 
       <section className="theory-section">
         <h2>Consigli per allenarti</h2>

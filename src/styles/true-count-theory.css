@@ -1,0 +1,151 @@
+.tc-theory-formula {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 12px;
+  background: var(--color-background);
+  border: 1px solid var(--color-pink);
+  border-radius: var(--border-radius);
+}
+
+.tc-theory-formula > strong {
+  color: var(--color-pink);
+  font-family: var(--font-title);
+  font-size: 34px;
+}
+
+.tc-theory-formula > div {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.tc-theory-formula span {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 22px;
+  padding: 9px;
+}
+
+.tc-theory-formula span:first-child {
+  border-bottom: 2px solid var(--color-white);
+}
+
+/* Examples */
+
+.tc-theory-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tc-theory-examples article {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 5px;
+  padding: 18px 8px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.tc-theory-examples article > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tc-theory-examples article > div span {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.tc-theory-examples strong {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 28px;
+}
+
+.tc-theory-examples article > span {
+  color: var(--color-text-muted);
+  font-size: 20px;
+}
+
+.tc-theory-examples article > div:last-child strong {
+  color: var(--color-pink);
+}
+
+/* Interactive calculator */
+
+.tc-theory-calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.tc-theory-calculator label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.tc-theory-calculator label > span {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.tc-theory-calculator label > strong {
+  color: var(--color-pink);
+  font-family: var(--font-title);
+  font-size: 26px;
+}
+
+.tc-theory-calculator input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--color-pink);
+  cursor: pointer;
+}
+
+.tc-theory-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-blue);
+  border-radius: var(--border-radius);
+}
+
+.tc-theory-result span {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tc-theory-result strong {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 65px;
+  line-height: 1.2;
+}
+
+.tc-theory-result p {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}

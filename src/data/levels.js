@@ -128,10 +128,12 @@ export const COURSE_LEVELS = [
   {
     id: 12,
     title: "True Count",
-    description: "Impara a normalizzare il conteggio.",
+    description: "Calcola il True Count utilizzando i mazzi rimanenti.",
     type: "true-count",
     category: "advanced",
-    available: false,
+    questionCount: 10,
+    minimumAccuracy: 90,
+    available: true,
     stars: false,
   },
   {

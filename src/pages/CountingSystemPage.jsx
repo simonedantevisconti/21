@@ -8,6 +8,7 @@ import CoursePath from "../components/CoursePath";
 import CourseStatistics from "../components/CourseStatistics";
 import RunningCountExercise from "../components/RunningCountExercise";
 import DeckEstimationExercise from "../components/DeckEstimationExercise";
+import TrueCountExercise from "../components/TrueCountExercise";
 
 import { getCountingSystem } from "../data/countingSystems";
 
@@ -43,6 +44,11 @@ const TABS = [
     icon: "▥",
   },
 ];
+
+const QUIZ_COMPONENTS = {
+  "deck-estimation": DeckEstimationExercise,
+  "true-count": TrueCountExercise,
+};
 
 export default function CountingSystemPage({ systemId }) {
   const [activeTab, setActiveTab] = useState("theory");
@@ -101,7 +107,7 @@ export default function CountingSystemPage({ systemId }) {
   }
 
   function handleRunningCountResult(levelId, result) {
-    if (result.systemId !== systemId) {
+    if (!result || result.systemId !== systemId) {
       return;
     }
 
@@ -110,19 +116,23 @@ export default function CountingSystemPage({ systemId }) {
     );
   }
 
-  function handleEstimationResult(levelId, result) {
+  function handleQuizResult(levelId, result) {
     const level = getLevel(levelId);
 
     if (
       !level ||
-      level.type !== "deck-estimation" ||
-      result.type !== "deck-estimation" ||
+      !result ||
+      !QUIZ_COMPONENTS[level.type] ||
+      result.type !== level.type ||
       result.systemId !== systemId ||
       result.levelId !== levelId ||
       result.passed !== true ||
       result.total !== level.questionCount ||
+      !Number.isInteger(result.correct) ||
+      result.correct > result.total ||
       result.correct <
         Math.ceil((level.questionCount * level.minimumAccuracy) / 100) ||
+      !Number.isFinite(result.accuracy) ||
       result.accuracy < level.minimumAccuracy
     ) {
       return;
@@ -165,19 +175,19 @@ export default function CountingSystemPage({ systemId }) {
     );
   }
 
-  /* STIMA DEI MAZZI */
+  /* QUIZ AVANZATI */
 
-  if (activeLevel?.type === "deck-estimation") {
+  const QuizComponent = QUIZ_COMPONENTS[activeLevel?.type];
+
+  if (QuizComponent) {
     return (
       <div className="counting-system container">
-        <DeckEstimationExercise
+        <QuizComponent
           key={`${systemId}-${activeLevel.id}`}
           systemId={systemId}
           level={activeLevel}
           onBack={closeExercise}
-          onComplete={(result) =>
-            handleEstimationResult(activeLevel.id, result)
-          }
+          onComplete={(result) => handleQuizResult(activeLevel.id, result)}
         />
       </div>
     );

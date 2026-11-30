@@ -9,6 +9,8 @@ import CardsTestPage from "./pages/CardsTestPage";
 import ComponentsTestPage from "./pages/ComponentsTestPage";
 import TrainingTestPage from "./pages/TrainingTestPage";
 
+import TrueCountExercise from "./components/TrueCountExercise";
+
 import DeckEstimationExercise from "./components/DeckEstimationExercise";
 import { getLevel } from "./data/levels";
 
@@ -95,6 +97,21 @@ export default function App() {
             </div>
           }
         />
+        {import.meta.env.DEV && (
+          <Route
+            path="test-true-count"
+            element={
+              <div className="counting-system container">
+                <TrueCountExercise
+                  systemId="hi-lo"
+                  level={getLevel(12)}
+                  onBack={() => window.history.back()}
+                  onComplete={(result) => console.log(result)}
+                />
+              </div>
+            }
+          />
+        )}
       </Route>
     </Routes>
   );
