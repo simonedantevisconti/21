@@ -1,0 +1,224 @@
+.counting-theory {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.theory-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.theory-section > h2 {
+  font-size: 25px;
+  text-transform: uppercase;
+}
+
+.theory-section > p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Information grid */
+
+.theory-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.theory-info-grid article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-surface);
+}
+
+.theory-info-grid article span {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.theory-info-grid article strong {
+  color: var(--color-pink);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* Card groups */
+
+.theory-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.theory-group {
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-surface);
+}
+
+.theory-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.theory-group-header h3 {
+  color: var(--color-white);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.theory-group-header strong {
+  font-family: var(--font-title);
+  font-size: 35px;
+  line-height: 1;
+}
+
+.theory-group--positive .theory-group-header strong {
+  color: var(--color-success);
+}
+
+.theory-group--negative .theory-group-header strong {
+  color: var(--color-error);
+}
+
+.theory-group--neutral .theory-group-header strong {
+  color: var(--color-silver);
+}
+
+.theory-group-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 8px;
+}
+
+.theory-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.theory-card span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Rules */
+
+.theory-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.theory-rules li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.theory-rules li > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background: var(--color-pink);
+  color: var(--color-black);
+  border-radius: 50%;
+  font-family: var(--font-title);
+  font-size: 18px;
+}
+
+.theory-rules li p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Running count */
+
+.theory-note {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: rgba(65, 182, 230, 0.06);
+  border-left: 3px solid var(--color-blue);
+  border-radius: 0 10px 10px 0;
+}
+
+.theory-note p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Tips */
+
+.theory-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.theory-tips article {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--color-surface);
+  border-radius: 10px;
+}
+
+.theory-tips article span {
+  color: var(--color-success);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.theory-tips article p {
+  font-size: 13px;
+}
+
+.theory-start {
+  width: 100%;
+  min-height: 54px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media (min-width: 768px) {
+  .counting-theory {
+    gap: 42px;
+  }
+
+  .theory-info-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .theory-group {
+    padding: 24px;
+  }
+
+  .theory-group-cards {
+    gap: 16px;
+  }
+}

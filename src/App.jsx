@@ -1,7 +1,10 @@
 import { Routes, Route, Link } from "react-router-dom";
 
 import DefaultLayout from "./layout/DefaultLayout";
+
 import Homepage from "./pages/Homepage";
+import CountingSystemPage from "./pages/CountingSystemPage";
+
 import CardsTestPage from "./pages/CardsTestPage";
 import ComponentsTestPage from "./pages/ComponentsTestPage";
 import TrainingTestPage from "./pages/TrainingTestPage";
@@ -36,13 +39,25 @@ export default function App() {
       <Route element={<DefaultLayout />}>
         <Route index element={<Homepage />} />
 
-        <Route path="hi-lo" element={<ComingSoon title="Hi-Lo" />} />
+        <Route
+          path="hi-lo"
+          element={<CountingSystemPage key="hi-lo" systemId="hi-lo" />}
+        />
 
-        <Route path="hi-opt-1" element={<ComingSoon title="Hi-Opt I" />} />
+        <Route
+          path="hi-opt-1"
+          element={<CountingSystemPage key="hi-opt-1" systemId="hi-opt-1" />}
+        />
 
-        <Route path="hi-opt-2" element={<ComingSoon title="Hi-Opt II" />} />
+        <Route
+          path="hi-opt-2"
+          element={<CountingSystemPage key="hi-opt-2" systemId="hi-opt-2" />}
+        />
 
-        <Route path="zen-count" element={<ComingSoon title="Zen Count" />} />
+        <Route
+          path="zen-count"
+          element={<CountingSystemPage key="zen-count" systemId="zen-count" />}
+        />
 
         <Route
           path="allenamento"
@@ -54,10 +69,12 @@ export default function App() {
           element={<ComingSoon title="Impostazioni" />}
         />
 
-        {/* Rotta temporanea di test */}
+        {/* Rotte temporanee di test */}
 
         <Route path="test-cards" element={<CardsTestPage />} />
+
         <Route path="test-components" element={<ComponentsTestPage />} />
+
         <Route path="test-training" element={<TrainingTestPage />} />
 
         <Route path="*" element={<NotFound />} />
