@@ -9,6 +9,9 @@ import CardsTestPage from "./pages/CardsTestPage";
 import ComponentsTestPage from "./pages/ComponentsTestPage";
 import TrainingTestPage from "./pages/TrainingTestPage";
 
+import DeckEstimationExercise from "./components/DeckEstimationExercise";
+import { getLevel } from "./data/levels";
+
 function ComingSoon({ title }) {
   return (
     <section className="container" style={{ paddingBlock: "40px" }}>
@@ -78,6 +81,20 @@ export default function App() {
         <Route path="test-training" element={<TrainingTestPage />} />
 
         <Route path="*" element={<NotFound />} />
+
+        <Route
+          path="test-estimation"
+          element={
+            <div className="counting-system container">
+              <DeckEstimationExercise
+                systemId="hi-lo"
+                level={getLevel(11)}
+                onBack={() => window.history.back()}
+                onComplete={(result) => console.log(result)}
+              />
+            </div>
+          }
+        />
       </Route>
     </Routes>
   );

@@ -1,0 +1,13 @@
+.deck-shoe {
+  width: 100%;
+  max-width: 430px;
+  margin-inline: auto;
+  padding: 8px;
+}
+
+.deck-shoe-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}

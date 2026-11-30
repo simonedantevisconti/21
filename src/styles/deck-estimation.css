@@ -1,0 +1,352 @@
+.deck-estimation {
+  width: 100%;
+  max-width: 650px;
+  margin-inline: auto;
+}
+
+/* Header */
+
+.deck-estimation-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.deck-estimation-header > span {
+  color: var(--color-pink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.deck-estimation-header h1 {
+  font-size: clamp(32px, 7vw, 45px);
+  text-transform: uppercase;
+}
+
+/* Panel */
+
+.deck-estimation-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.deck-estimation-centered {
+  text-align: center;
+  font-size: 25px;
+}
+
+/* Statistics */
+
+.deck-estimation-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.deck-estimation-stats article {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 100px;
+  padding: 16px 8px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.deck-estimation-stats strong {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 34px;
+}
+
+.deck-estimation-stats span {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.deck-estimation-stats .positive {
+  color: var(--color-success);
+}
+
+.deck-estimation-stats .negative {
+  color: var(--color-error);
+}
+
+/* Instructions */
+
+.deck-estimation-note {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-left: 3px solid var(--color-blue);
+  background: rgba(65, 182, 230, 0.06);
+  border-radius: 0 10px 10px 0;
+}
+
+.deck-estimation-note h3 {
+  font-size: 22px;
+}
+
+.deck-estimation-note p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Active exercise */
+
+.deck-estimation-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.deck-estimation-top span {
+  color: var(--color-pink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.deck-estimation-top strong {
+  color: var(--color-success);
+  font-size: 12px;
+}
+
+.deck-estimation-capacity {
+  align-self: center;
+  padding: 6px 14px;
+  color: var(--color-blue);
+  border: 1px solid var(--color-blue);
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Answers */
+
+.deck-estimation-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.deck-estimation-answer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 95px;
+  padding: 12px;
+  background: var(--color-background);
+  color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  transition: var(--transition);
+  touch-action: manipulation;
+}
+
+.deck-estimation-answer strong {
+  font-family: var(--font-title);
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.deck-estimation-answer span {
+  font-size: 11px;
+}
+
+.deck-estimation-answer:disabled {
+  opacity: 1;
+}
+
+.deck-estimation-answer.correct {
+  color: var(--color-success);
+  border-color: var(--color-success);
+  background: rgba(46, 204, 113, 0.1);
+}
+
+.deck-estimation-answer.incorrect {
+  color: var(--color-error);
+  border-color: var(--color-error);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.deck-estimation-answer.muted {
+  opacity: 0.35;
+}
+
+.deck-estimation-answer:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .deck-estimation-answer:hover:not(:disabled) {
+    color: var(--color-pink);
+    border-color: var(--color-pink);
+  }
+}
+
+/* Feedback */
+
+.deck-estimation-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.deck-estimation-feedback.correct {
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+  background: rgba(46, 204, 113, 0.08);
+}
+
+.deck-estimation-feedback.incorrect {
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.deck-estimation-feedback p {
+  font-size: 12px;
+}
+
+.deck-estimation-abandon {
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.deck-estimation-abandon:hover {
+  color: var(--color-error);
+}
+
+/* Result */
+
+.deck-estimation-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-block: 20px;
+  text-align: center;
+}
+
+.deck-estimation-result > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 85px;
+  height: 85px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 45px;
+}
+
+.deck-estimation-result.passed > span,
+.deck-estimation-result.passed h2 {
+  color: var(--color-success);
+}
+
+.deck-estimation-result.failed > span,
+.deck-estimation-result.failed h2 {
+  color: var(--color-pink);
+}
+
+.deck-estimation-result > strong {
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 64px;
+  line-height: 1.2;
+}
+
+.deck-estimation-result p {
+  font-size: 13px;
+}
+
+/* History */
+
+.deck-estimation-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deck-estimation-history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid;
+  border-radius: 10px;
+}
+
+.deck-estimation-history-item.correct {
+  border-left-color: var(--color-success);
+}
+
+.deck-estimation-history-item.incorrect {
+  border-left-color: var(--color-error);
+}
+
+.deck-estimation-history-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.deck-estimation-history-item strong {
+  font-size: 14px;
+}
+
+.deck-estimation-history-item p {
+  font-size: 12px;
+}
+
+.deck-estimation-history-item > span {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.deck-estimation-history-item.correct > span {
+  color: var(--color-success);
+}
+
+.deck-estimation-history-item.incorrect > span {
+  color: var(--color-error);
+}
+
+@media (min-width: 768px) {
+  .deck-estimation-panel {
+    padding: 28px;
+    gap: 24px;
+  }
+
+  .deck-estimation-answer {
+    min-height: 110px;
+  }
+
+  .deck-estimation-centered {
+    font-size: 30px;
+  }
+}

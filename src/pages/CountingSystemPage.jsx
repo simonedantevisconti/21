@@ -7,9 +7,12 @@ import CardRecognition from "../components/CardRecognition";
 import CoursePath from "../components/CoursePath";
 import CourseStatistics from "../components/CourseStatistics";
 import RunningCountExercise from "../components/RunningCountExercise";
+import DeckEstimationExercise from "../components/DeckEstimationExercise";
 
 import { getCountingSystem } from "../data/countingSystems";
+
 import { getCountingTheory } from "../data/theory";
+
 import { getLevel } from "../data/levels";
 
 import {
@@ -107,7 +110,28 @@ export default function CountingSystemPage({ systemId }) {
     );
   }
 
-  /* Recognition exercise */
+  function handleEstimationResult(levelId, result) {
+    const level = getLevel(levelId);
+
+    if (
+      !level ||
+      level.type !== "deck-estimation" ||
+      result.type !== "deck-estimation" ||
+      result.systemId !== systemId ||
+      result.levelId !== levelId ||
+      result.passed !== true ||
+      result.total !== level.questionCount ||
+      result.correct <
+        Math.ceil((level.questionCount * level.minimumAccuracy) / 100) ||
+      result.accuracy < level.minimumAccuracy
+    ) {
+      return;
+    }
+
+    handleLevelComplete(levelId);
+  }
+
+  /* RICONOSCIMENTO */
 
   if (activeLevel?.type === "recognition") {
     return (
@@ -122,7 +146,7 @@ export default function CountingSystemPage({ systemId }) {
     );
   }
 
-  /* Running Count exercise */
+  /* RUNNING COUNT */
 
   if (activeLevel?.type === "running-count") {
     return (
@@ -141,7 +165,25 @@ export default function CountingSystemPage({ systemId }) {
     );
   }
 
-  /* Course page */
+  /* STIMA DEI MAZZI */
+
+  if (activeLevel?.type === "deck-estimation") {
+    return (
+      <div className="counting-system container">
+        <DeckEstimationExercise
+          key={`${systemId}-${activeLevel.id}`}
+          systemId={systemId}
+          level={activeLevel}
+          onBack={closeExercise}
+          onComplete={(result) =>
+            handleEstimationResult(activeLevel.id, result)
+          }
+        />
+      </div>
+    );
+  }
+
+  /* PAGINA DEL CORSO */
 
   return (
     <div className="counting-system container">

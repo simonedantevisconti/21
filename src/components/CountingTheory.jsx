@@ -1,5 +1,6 @@
 import PlayingCard from "./PlayingCard";
 import CountingExample from "./CountingExample";
+import DeckShoe from "./DeckShoe";
 
 import { RANKS, getCard } from "../data/cards";
 
@@ -143,6 +144,65 @@ export default function CountingTheory({ systemId, onStart }) {
           <p>
             In un sistema bilanciato, contando tutte le carte di un mazzo
             completo, il risultato finale è sempre zero.
+          </p>
+        </div>
+      </section>
+
+      <section className="theory-section">
+        <h2>Stima dei mazzi rimanenti</h2>
+
+        <div className="theory-note">
+          <p>
+            Durante una partita, le carte non ancora distribuite rappresentano
+            una parte del mazzo o dei mazzi iniziali.
+          </p>
+
+          <p>
+            Stimare questa quantità significa esprimerla in mazzi equivalenti,
+            considerando 52 carte per ogni mazzo.
+          </p>
+
+          <p>
+            Questa informazione sarà necessaria per comprendere il True Count.
+          </p>
+        </div>
+
+        <DeckShoe initialDecks={6} remainingCards={156} />
+
+        <div className="theory-info-grid">
+          <article>
+            <span>Mazzi iniziali</span>
+
+            <strong>6</strong>
+          </article>
+
+          <article>
+            <span>Carte iniziali</span>
+
+            <strong>312</strong>
+          </article>
+
+          <article>
+            <span>Carte rimanenti</span>
+
+            <strong>156</strong>
+          </article>
+
+          <article>
+            <span>Mazzi rimanenti</span>
+
+            <strong>3</strong>
+          </article>
+        </div>
+
+        <div className="theory-note">
+          <p>Mazzi rimanenti = carte rimanenti / 52.</p>
+
+          <p>Nell'esempio illustrato: 156 / 52 = 3 mazzi.</p>
+
+          <p>
+            L'esercizio del livello 11 utilizza una rappresentazione grafica
+            semplificata per allenare questa capacità.
           </p>
         </div>
       </section>

@@ -117,10 +117,12 @@ export const COURSE_LEVELS = [
   {
     id: 11,
     title: "Stima dei mazzi",
-    description: "Stima la quantità di carte rimanenti.",
+    description: "Impara a stimare visivamente i mazzi rimanenti.",
     type: "deck-estimation",
     category: "advanced",
-    available: false,
+    questionCount: 10,
+    minimumAccuracy: 90,
+    available: true,
     stars: false,
   },
   {
