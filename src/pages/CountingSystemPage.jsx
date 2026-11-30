@@ -4,10 +4,21 @@ import { Link } from "react-router-dom";
 import CountingTheory from "../components/CountingTheory";
 import ProgressBar from "../components/ProgressBar";
 import CardRecognition from "../components/CardRecognition";
+import CoursePath from "../components/CoursePath";
+import CourseStatistics from "../components/CourseStatistics";
 
 import { getCountingSystem } from "../data/countingSystems";
 
 import { getCountingTheory } from "../data/theory";
+
+import { getLevel } from "../data/levels";
+
+import {
+  createCourseProgress,
+  completeLevel,
+  getCourseStatistics,
+  isLevelUnlocked,
+} from "../utils/courseProgress";
 
 import "../styles/counting-system.css";
 
@@ -32,12 +43,16 @@ const TABS = [
 export default function CountingSystemPage({ systemId }) {
   const [activeTab, setActiveTab] = useState("theory");
 
-  const [activeExercise, setActiveExercise] = useState(null);
+  const [activeLevelId, setActiveLevelId] = useState(null);
 
-  const [recognitionCompleted, setRecognitionCompleted] = useState(false);
+  const [progress, setProgress] = useState(createCourseProgress);
 
   const system = getCountingSystem(systemId);
   const theory = getCountingTheory(systemId);
+
+  const activeLevel = getLevel(activeLevelId);
+
+  const statistics = getCourseStatistics(progress);
 
   if (!system || !theory) {
     return (
@@ -58,31 +73,45 @@ export default function CountingSystemPage({ systemId }) {
 
   function changeTab(tabId) {
     setActiveTab(tabId);
-    setActiveExercise(null);
+    setActiveLevelId(null);
     scrollToTop();
   }
 
-  function openRecognition() {
-    setActiveExercise("recognition");
+  function openLevel(level) {
+    if (!level.available || !isLevelUnlocked(progress, level.id)) {
+      return;
+    }
+
+    setActiveLevelId(level.id);
     scrollToTop();
   }
 
   function closeExercise() {
-    setActiveExercise(null);
+    setActiveLevelId(null);
+    setActiveTab("path");
     scrollToTop();
   }
 
-  if (activeExercise === "recognition") {
+  function handleLevelComplete(levelId) {
+    setProgress((previous) => completeLevel(previous, levelId));
+  }
+
+  // Recognition exercise
+
+  if (activeLevel?.type === "recognition") {
     return (
       <div className="counting-system container">
         <CardRecognition
           systemId={systemId}
+          cardCount={activeLevel.cardCount}
           onBack={closeExercise}
-          onComplete={() => setRecognitionCompleted(true)}
+          onComplete={() => handleLevelComplete(activeLevel.id)}
         />
       </div>
     );
   }
+
+  // Course page
 
   return (
     <div className="counting-system container">
@@ -105,8 +134,8 @@ export default function CountingSystemPage({ systemId }) {
 
       <section className="counting-system-progress">
         <ProgressBar
-          current={recognitionCompleted ? 1 : 0}
-          total={10}
+          current={statistics.completedLevels}
+          total={statistics.totalLevels}
           label="Completamento del corso"
           showPercentage
           showCount={false}
@@ -146,65 +175,11 @@ export default function CountingSystemPage({ systemId }) {
         )}
 
         {activeTab === "path" && (
-          <section className="counting-system-path">
-            <h2>Percorso di apprendimento</h2>
-
-            <p>
-              Completa gli esercizi e migliora progressivamente la tua
-              precisione.
-            </p>
-
-            <article
-              className={[
-                "counting-path-level",
-                recognitionCompleted ? "completed" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            >
-              <div className="counting-path-level-icon">
-                {recognitionCompleted ? "✓" : "1"}
-              </div>
-
-              <div className="counting-path-level-info">
-                <span>Livello 1</span>
-
-                <h3>Riconoscimento delle carte</h3>
-
-                <p>20 carte · Precisione minima 90%</p>
-              </div>
-            </article>
-
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={openRecognition}
-            >
-              {recognitionCompleted ? "Ripeti livello" : "Inizia livello"}
-            </button>
-
-            <article className="counting-path-level locked">
-              <div className="counting-path-level-icon">2</div>
-
-              <div className="counting-path-level-info">
-                <span>Livello 2</span>
-
-                <h3>Primi passi</h3>
-
-                <p>10 carte · In preparazione</p>
-              </div>
-            </article>
-          </section>
+          <CoursePath progress={progress} onSelectLevel={openLevel} />
         )}
 
         {activeTab === "statistics" && (
-          <section className="counting-system-empty">
-            <span>▥</span>
-
-            <h2>Le tue statistiche</h2>
-
-            <p>Il salvataggio dei risultati sarà disponibile prossimamente.</p>
-          </section>
+          <CourseStatistics progress={progress} systemName={system.name} />
         )}
       </div>
     </div>

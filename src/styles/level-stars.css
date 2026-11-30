@@ -1,0 +1,41 @@
+.level-stars {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.level-star {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 35px;
+  color: #555555;
+}
+
+.level-star > span {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.level-star > small {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.level-star--easy.earned {
+  color: var(--color-success);
+}
+
+.level-star--medium.earned {
+  color: var(--color-blue);
+}
+
+.level-star--hard.earned {
+  color: var(--color-pink);
+}
+
+.level-star.earned > span {
+  text-shadow: 0 0 12px currentColor;
+}

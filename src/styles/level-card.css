@@ -1,0 +1,157 @@
+.level-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.level-card-marker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-title);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.level-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 9px;
+}
+
+.level-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.level-card-top > span {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.level-card-top > small {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.level-card-content > h3 {
+  color: var(--color-white);
+  font-size: 21px;
+}
+
+.level-card-content > p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.level-card-button {
+  width: 100%;
+  margin-top: 6px;
+  min-height: 42px;
+  padding: 10px;
+  font-size: 13px;
+}
+
+.level-card-content > .level-card-note {
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+/* Available */
+
+.level-card--available {
+  border-color: var(--color-pink);
+  box-shadow: 0 0 20px rgba(219, 62, 177, 0.1);
+}
+
+.level-card--available .level-card-marker {
+  background: var(--color-pink);
+  color: var(--color-black);
+}
+
+.level-card--available .level-card-top > small {
+  color: var(--color-pink);
+}
+
+/* Completed */
+
+.level-card--completed {
+  border-color: var(--color-success);
+}
+
+.level-card--completed .level-card-marker {
+  background: var(--color-success);
+  color: var(--color-black);
+}
+
+.level-card--completed .level-card-top > small {
+  color: var(--color-success);
+}
+
+/* Locked */
+
+.level-card--locked {
+  opacity: 0.55;
+}
+
+.level-card--locked .level-card-marker {
+  font-size: 18px;
+}
+
+/* Coming soon */
+
+.level-card--coming-soon {
+  border-style: dashed;
+  border-color: var(--color-blue);
+}
+
+.level-card--coming-soon .level-card-marker {
+  color: var(--color-blue);
+}
+
+.level-card--coming-soon .level-card-top > small {
+  color: var(--color-blue);
+}
+
+@media (min-width: 768px) {
+  .level-card {
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .level-card-marker {
+    width: 60px;
+    height: 60px;
+    font-size: 30px;
+  }
+
+  .level-card-content > h3 {
+    font-size: 24px;
+  }
+
+  .level-card-button {
+    align-self: flex-start;
+    width: auto;
+    min-width: 180px;
+  }
+}
