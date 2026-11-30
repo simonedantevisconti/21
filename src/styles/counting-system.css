@@ -160,3 +160,101 @@
     font-size: 14px;
   }
 }
+
+/* Learning path */
+
+.counting-system-path {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.counting-system-path > h2 {
+  font-size: 25px;
+  text-transform: uppercase;
+}
+
+.counting-system-path > p {
+  font-size: 13px;
+}
+
+.counting-path-level {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-pink);
+  border-radius: var(--border-radius);
+}
+
+.counting-path-level-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--color-pink);
+  color: var(--color-black);
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.counting-path-level-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.counting-path-level-info > span {
+  color: var(--color-pink);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.counting-path-level-info h3 {
+  color: var(--color-white);
+  font-size: 21px;
+}
+
+.counting-path-level-info p {
+  font-size: 11px;
+}
+
+.counting-path-level.completed {
+  border-color: var(--color-success);
+}
+
+.counting-path-level.completed .counting-path-level-icon {
+  background: var(--color-success);
+}
+
+.counting-path-level.completed .counting-path-level-info > span {
+  color: var(--color-success);
+}
+
+.counting-path-level.locked {
+  border-color: var(--color-border);
+  opacity: 0.5;
+}
+
+.counting-path-level.locked .counting-path-level-icon {
+  color: var(--color-text-muted);
+  background: var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .counting-path-level {
+    padding: 24px;
+  }
+
+  .counting-path-level-icon {
+    width: 65px;
+    height: 65px;
+  }
+}

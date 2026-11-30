@@ -1,0 +1,359 @@
+.card-recognition {
+  width: 100%;
+  max-width: 650px;
+  margin-inline: auto;
+}
+
+.recognition-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+/* Introduction */
+
+.recognition-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding-block: 10px;
+}
+
+.recognition-eyebrow {
+  color: var(--color-pink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.recognition-intro h2 {
+  font-size: 29px;
+  text-transform: uppercase;
+}
+
+.recognition-intro p {
+  font-size: 13px;
+}
+
+/* Information */
+
+.recognition-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.recognition-info-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 95px;
+  padding: 12px 4px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.recognition-info-grid strong {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.recognition-info-grid span {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.recognition-info-grid .positive {
+  color: var(--color-success);
+}
+
+.recognition-info-grid .negative {
+  color: var(--color-error);
+}
+
+.recognition-instructions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-left: 3px solid var(--color-blue);
+  background: rgba(65, 182, 230, 0.06);
+  border-radius: 0 10px 10px 0;
+}
+
+.recognition-instructions h3 {
+  font-size: 20px;
+}
+
+.recognition-instructions p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Exercise */
+
+.recognition-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.recognition-top > span {
+  color: var(--color-pink);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.recognition-top > strong {
+  color: var(--color-success);
+  font-size: 12px;
+}
+
+.recognition-question {
+  text-align: center;
+  font-size: 26px;
+}
+
+.recognition-position {
+  margin-top: -12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.recognition-card-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: 8px;
+}
+
+/* Answer buttons */
+
+.recognition-answers {
+  display: grid;
+  gap: 8px;
+}
+
+.recognition-answer {
+  min-width: 0;
+  min-height: 65px;
+  padding: 8px 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-background);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: clamp(22px, 6vw, 32px);
+  font-weight: 600;
+  touch-action: manipulation;
+  transition: var(--transition);
+}
+
+.recognition-answer:disabled {
+  opacity: 1;
+}
+
+.recognition-answer.correct {
+  border-color: var(--color-success);
+  background: rgba(46, 204, 113, 0.15);
+  color: var(--color-success);
+}
+
+.recognition-answer.incorrect {
+  border-color: var(--color-error);
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-error);
+}
+
+.recognition-answer.muted {
+  opacity: 0.35;
+}
+
+.recognition-answer:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) {
+  .recognition-answer:hover:not(:disabled) {
+    border-color: var(--color-pink);
+    color: var(--color-pink);
+  }
+}
+
+/* Feedback */
+
+.recognition-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.recognition-feedback.correct {
+  background: rgba(46, 204, 113, 0.1);
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+}
+
+.recognition-feedback.incorrect {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--color-error);
+  color: var(--color-error);
+}
+
+.recognition-feedback p {
+  font-size: 13px;
+}
+
+.recognition-abandon {
+  min-height: 42px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.recognition-abandon:hover {
+  color: var(--color-error);
+}
+
+/* Final results */
+
+.recognition-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-block: 16px;
+  text-align: center;
+}
+
+.recognition-result-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  font-size: 48px;
+}
+
+.recognition-result.passed .recognition-result-icon {
+  border: 2px solid var(--color-success);
+  color: var(--color-success);
+  background: rgba(46, 204, 113, 0.1);
+}
+
+.recognition-result.failed .recognition-result-icon {
+  border: 2px solid var(--color-pink);
+  color: var(--color-pink);
+  background: rgba(219, 62, 177, 0.1);
+}
+
+.recognition-result.passed h2 {
+  color: var(--color-success);
+}
+
+.recognition-result.failed h2 {
+  color: var(--color-pink);
+}
+
+.recognition-result > strong {
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 65px;
+  line-height: 1.2;
+}
+
+.recognition-result p {
+  font-size: 13px;
+}
+
+/* Answer history */
+
+.recognition-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recognition-history-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.recognition-history-item.correct {
+  border-left: 3px solid var(--color-success);
+}
+
+.recognition-history-item.incorrect {
+  border-left: 3px solid var(--color-error);
+}
+
+.recognition-history-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.recognition-history-info strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.recognition-history-info span {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.recognition-history-icon {
+  font-size: 22px;
+}
+
+.recognition-history-item.correct .recognition-history-icon {
+  color: var(--color-success);
+}
+
+.recognition-history-item.incorrect .recognition-history-icon {
+  color: var(--color-error);
+}
+
+@media (min-width: 768px) {
+  .recognition-panel {
+    padding: 28px;
+    gap: 24px;
+  }
+
+  .recognition-answer {
+    min-height: 75px;
+  }
+
+  .recognition-info-grid span {
+    font-size: 12px;
+  }
+}
