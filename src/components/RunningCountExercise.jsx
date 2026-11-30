@@ -38,6 +38,7 @@ export default function RunningCountExercise({
       speedId,
       cardCount: level.cardCount,
       deckCount: level.deckCount,
+      checkpointsEnabled: Boolean(level.checkpoints),
     });
   }
 
@@ -66,6 +67,7 @@ export default function RunningCountExercise({
     if (training.status !== "answering") return;
 
     training.submitAnswer(value);
+    setAnswer("");
   }
 
   function handleFinish(action) {
@@ -88,6 +90,10 @@ export default function RunningCountExercise({
     ? [...new Set([...earnedStars, result.speedId])]
     : earnedStars;
 
+  const checkpointCount = level.checkpoints
+    ? Math.floor(level.cardCount / 52) * 2
+    : 0;
+
   return (
     <div className="running-exercise">
       <header className="running-exercise-header">
@@ -98,7 +104,7 @@ export default function RunningCountExercise({
         <h1>{level.title}</h1>
       </header>
 
-      {/* Configuration */}
+      {/* CONFIGURAZIONE */}
 
       {training.status === "idle" && (
         <section className="running-panel">
@@ -118,6 +124,20 @@ export default function RunningCountExercise({
               <strong>{level.deckCount}</strong>
               <span>Mazzi</span>
             </article>
+
+            {level.checkpoints && (
+              <>
+                <article>
+                  <strong>{checkpointCount}</strong>
+                  <span>Checkpoint intermedi</span>
+                </article>
+
+                <article>
+                  <strong>{checkpointCount + 1}</strong>
+                  <span>Verifiche totali</span>
+                </article>
+              </>
+            )}
           </div>
 
           <div className="running-stars">
@@ -136,7 +156,31 @@ export default function RunningCountExercise({
               sequenza. Al termine inserisci il Running Count.
             </p>
 
-            <p>La risposta deve essere esatta per ottenere la stella.</p>
+            {level.checkpoints ? (
+              <>
+                <p>
+                  Durante la sequenza verranno presentati {checkpointCount}{" "}
+                  checkpoint in posizioni casuali.
+                </p>
+
+                <p>
+                  Mantieni sempre il conteggio accumulato dall'inizio. Non
+                  ripartire da zero dopo un checkpoint.
+                </p>
+
+                <p>
+                  Per ottenere la stella dovrai rispondere correttamente a tutte
+                  le verifiche, compresa quella finale.
+                </p>
+
+                <p>
+                  Le soluzioni verranno mostrate soltanto al termine
+                  dell'esercizio.
+                </p>
+              </>
+            ) : (
+              <p>La risposta deve essere esatta per ottenere la stella.</p>
+            )}
 
             <p>Supera Easy per sbloccare il livello successivo.</p>
 
@@ -162,7 +206,7 @@ export default function RunningCountExercise({
         </section>
       )}
 
-      {/* Countdown */}
+      {/* COUNTDOWN */}
 
       {training.status === "countdown" && (
         <section className="running-panel running-countdown">
@@ -184,7 +228,7 @@ export default function RunningCountExercise({
         </section>
       )}
 
-      {/* Active training */}
+      {/* ALLENAMENTO IN CORSO */}
 
       {(training.isPlaying || training.isPaused) && (
         <section className="running-panel">
@@ -194,6 +238,16 @@ export default function RunningCountExercise({
             label="Carte visualizzate"
             showPercentage
           />
+
+          {level.checkpoints && (
+            <div className="running-checkpoint-counter">
+              <span>Checkpoint completati</span>
+
+              <strong>
+                {training.checkpointAnswers.length}/{training.checkpointCount}
+              </strong>
+            </div>
+          )}
 
           <div className="running-speed-label">
             {getTrainingSpeed(training.config.speedId).name}
@@ -251,22 +305,53 @@ export default function RunningCountExercise({
         </section>
       )}
 
-      {/* Answer */}
+      {/* CHECKPOINT E RISPOSTA FINALE */}
 
       {training.status === "answering" && (
         <section className="running-panel">
           <ProgressBar
-            current={training.totalCards}
+            current={training.cardsSeen}
             total={training.totalCards}
             label="Carte visualizzate"
             showPercentage
           />
 
+          {training.isIntermediateAnswer && (
+            <div className="running-checkpoint">
+              <span>⚑</span>
+
+              <h2>
+                Checkpoint {training.checkpointNumber}/
+                {training.checkpointCount}
+              </h2>
+
+              <p>Mantieni il conteggio accumulato dall'inizio.</p>
+            </div>
+          )}
+
+          {!training.isIntermediateAnswer && level.checkpoints && (
+            <div className="running-checkpoint running-checkpoint--final">
+              <span>★</span>
+
+              <h2>Verifica finale</h2>
+
+              <p>Hai completato tutte le carte della sequenza.</p>
+            </div>
+          )}
+
           <div className="running-card-area">
             <PlayingCard faceDown size="medium" />
           </div>
 
-          <h2 className="running-centered">Qual è il Running Count?</h2>
+          <h2 className="running-centered">
+            {training.isIntermediateAnswer
+              ? "Qual è il conteggio attuale?"
+              : "Qual è il conteggio finale?"}
+          </h2>
+
+          <p className="running-message">
+            {training.cardsSeen} carte visualizzate su {training.totalCards}.
+          </p>
 
           <NumericKeypad
             value={answer}
@@ -284,7 +369,7 @@ export default function RunningCountExercise({
         </section>
       )}
 
-      {/* Results */}
+      {/* RISULTATO FINALE */}
 
       {training.isFinished && result && (
         <section className="running-panel">
@@ -298,7 +383,13 @@ export default function RunningCountExercise({
             </div>
 
             <h2>
-              {result.isCorrect ? "Risposta corretta!" : "Risposta errata"}
+              {result.checkpointsEnabled
+                ? result.isCorrect
+                  ? "Tutte le verifiche superate!"
+                  : "Verifiche non superate"
+                : result.isCorrect
+                  ? "Risposta corretta!"
+                  : "Risposta errata"}
             </h2>
 
             <p>
@@ -307,6 +398,8 @@ export default function RunningCountExercise({
                 : "Continua ad allenarti per migliorare."}
             </p>
           </div>
+
+          {/* STELLE */}
 
           {earnsStar && (
             <div className="running-reward">
@@ -324,37 +417,146 @@ export default function RunningCountExercise({
             </div>
           )}
 
+          {result.isCorrect && result.speedId === "manual" && (
+            <div className="running-manual-result">
+              <p>Esercizio manuale completato. Nessuna stella assegnata.</p>
+            </div>
+          )}
+
+          {/* STATISTICHE GENERALI */}
+
           <div className="running-info-grid">
             <article>
               <strong>{formatCount(result.userAnswer)}</strong>
-              <span>La tua risposta</span>
+
+              <span>
+                {result.checkpointsEnabled
+                  ? "Risposta finale"
+                  : "La tua risposta"}
+              </span>
             </article>
 
             <article>
               <strong>{formatCount(result.correctAnswer)}</strong>
-              <span>Conteggio corretto</span>
+
+              <span>
+                {result.checkpointsEnabled
+                  ? "Conteggio finale corretto"
+                  : "Conteggio corretto"}
+              </span>
             </article>
 
             <article>
               <strong>{result.cardCount}</strong>
+
               <span>Carte</span>
             </article>
 
             <article>
               <strong>{Math.round(result.duration / 1000)}s</strong>
+
               <span>Durata</span>
             </article>
 
             <article>
               <strong>{resultSpeed.name}</strong>
+
               <span>Velocità</span>
             </article>
 
             <article>
               <strong>{result.difference}</strong>
-              <span>Errore di conteggio</span>
+
+              <span>
+                {result.checkpointsEnabled
+                  ? "Errore finale"
+                  : "Errore di conteggio"}
+              </span>
             </article>
+
+            {result.checkpointsEnabled && (
+              <>
+                <article>
+                  <strong>
+                    {result.checkpointStats.correct}/
+                    {result.checkpointStats.total}
+                  </strong>
+
+                  <span>Verifiche corrette</span>
+                </article>
+
+                <article>
+                  <strong>{result.checkpointStats.accuracy}%</strong>
+
+                  <span>Precisione verifiche</span>
+                </article>
+              </>
+            )}
           </div>
+
+          {/* RISULTATI CHECKPOINT */}
+
+          {result.checkpointsEnabled && (
+            <section className="running-checkpoint-results">
+              <h3>Risultato delle verifiche</h3>
+
+              <ProgressBar
+                current={result.checkpointStats.correct}
+                total={result.checkpointStats.total}
+                label="Risposte corrette"
+                color={result.isCorrect ? "success" : "pink"}
+                showPercentage
+              />
+
+              {result.checkpointAnswers.map((entry, index) => (
+                <article
+                  key={entry.position}
+                  className={[
+                    "checkpoint-result-item",
+                    entry.isCorrect ? "correct" : "incorrect",
+                  ].join(" ")}
+                >
+                  <div className="checkpoint-result-header">
+                    <strong>
+                      {entry.isFinal
+                        ? "Verifica finale"
+                        : `Checkpoint ${index + 1}`}
+                    </strong>
+
+                    <span>{entry.isCorrect ? "✓" : "✕"}</span>
+                  </div>
+
+                  <p>Dopo {entry.position} carte</p>
+
+                  <div className="checkpoint-result-values">
+                    <div>
+                      <span>La tua risposta</span>
+
+                      <strong
+                        className={entry.isCorrect ? "positive" : "negative"}
+                      >
+                        {formatCount(entry.userAnswer)}
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>Conteggio corretto</span>
+
+                      <strong>{formatCount(entry.correctAnswer)}</strong>
+                    </div>
+                  </div>
+
+                  {!entry.isCorrect && (
+                    <p className="checkpoint-result-error">
+                      Errore di conteggio: {entry.difference}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </section>
+          )}
+
+          {/* CORREZIONE COMPLETA */}
 
           <button
             type="button"
@@ -366,39 +568,65 @@ export default function RunningCountExercise({
 
           {showHistory && (
             <div className="running-history">
-              {result.history.map((entry) => (
-                <article className="running-history-item" key={entry.position}>
-                  <span className="running-history-position">
-                    {entry.position}
-                  </span>
+              {result.history.map((entry) => {
+                const checkpoint = result.checkpointAnswers?.find(
+                  (item) => item.position === entry.position,
+                );
 
-                  <PlayingCard card={entry.card} size="small" />
+                return (
+                  <article
+                    className={[
+                      "running-history-item",
+                      checkpoint && result.checkpointsEnabled
+                        ? "running-history-item--checkpoint"
+                        : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                    key={entry.position}
+                  >
+                    <span className="running-history-position">
+                      {entry.position}
+                    </span>
 
-                  <div className="running-history-info">
-                    <span>{entry.card.name}</span>
+                    <PlayingCard card={entry.card} size="small" />
 
-                    <strong
-                      className={
-                        entry.value > 0
-                          ? "positive"
-                          : entry.value < 0
-                            ? "negative"
-                            : "neutral"
-                      }
-                    >
-                      {formatCount(entry.value)}
-                    </strong>
-                  </div>
+                    <div className="running-history-info">
+                      <span>{entry.card.name}</span>
 
-                  <div className="running-history-total">
-                    <span>Totale</span>
+                      <strong
+                        className={
+                          entry.value > 0
+                            ? "positive"
+                            : entry.value < 0
+                              ? "negative"
+                              : "neutral"
+                        }
+                      >
+                        {formatCount(entry.value)}
+                      </strong>
 
-                    <strong>{formatCount(entry.runningCount)}</strong>
-                  </div>
-                </article>
-              ))}
+                      {checkpoint && result.checkpointsEnabled && (
+                        <small className="running-history-checkpoint">
+                          {checkpoint.isFinal
+                            ? "Verifica finale"
+                            : "⚑ Checkpoint"}
+                        </small>
+                      )}
+                    </div>
+
+                    <div className="running-history-total">
+                      <span>Totale</span>
+
+                      <strong>{formatCount(entry.runningCount)}</strong>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
+
+          {/* AZIONI FINALI */}
 
           <button
             type="button"

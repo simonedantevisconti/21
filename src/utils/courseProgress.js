@@ -1,11 +1,19 @@
 import { COURSE_LEVELS, STAR_SPEEDS } from "../data/levels.js";
 
+/* ========================================
+   INITIAL PROGRESS
+======================================== */
+
 export function createCourseProgress() {
   return {
     completedLevels: [],
     stars: {},
   };
 }
+
+/* ========================================
+   LEVEL STATUS
+======================================== */
 
 export function isLevelCompleted(progress, levelId) {
   return progress.completedLevels.includes(levelId);
@@ -39,6 +47,10 @@ export function getLevelStatus(level, progress) {
   return "available";
 }
 
+/* ========================================
+   COMPLETE LEVEL
+======================================== */
+
 export function completeLevel(progress, levelId) {
   const level = COURSE_LEVELS.find((item) => item.id === levelId);
 
@@ -53,9 +65,14 @@ export function completeLevel(progress, levelId) {
 
   return {
     ...progress,
+
     completedLevels: [...progress.completedLevels, levelId],
   };
 }
+
+/* ========================================
+   LEVEL STARS
+======================================== */
 
 export function getLevelStars(progress, levelId) {
   return progress.stars[levelId] || [];
@@ -82,12 +99,18 @@ export function awardLevelStar(progress, levelId, speedId) {
 
   return {
     ...progress,
+
     stars: {
       ...progress.stars,
+
       [levelId]: [...currentStars, speedId],
     },
   };
 }
+
+/* ========================================
+   COURSE STATISTICS
+======================================== */
 
 export function getCourseStatistics(progress) {
   const totalLevels = COURSE_LEVELS.length;
@@ -120,8 +143,86 @@ export function getCourseStatistics(progress) {
   };
 }
 
+/* ========================================
+   CHECKPOINT VALIDATION
+======================================== */
+
+function validateCheckpointResult(level, result) {
+  const expectedCheckpoints = Math.floor(level.cardCount / 52) * 2;
+
+  const checkpoints = result.checkpoints;
+
+  const answers = result.checkpointAnswers;
+
+  if (
+    result.checkpointsEnabled !== true ||
+    !Array.isArray(checkpoints) ||
+    checkpoints.length !== expectedCheckpoints ||
+    !Array.isArray(answers) ||
+    answers.length !== expectedCheckpoints + 1 ||
+    result.checkpointStats?.allCorrect !== true
+  ) {
+    return false;
+  }
+
+  const validCheckpoints = checkpoints.every(
+    (position, index) =>
+      Number.isInteger(position) &&
+      position > 0 &&
+      position < level.cardCount &&
+      (index === 0 || position > checkpoints[index - 1]),
+  );
+
+  if (!validCheckpoints) {
+    return false;
+  }
+
+  const expectedPositions = [...checkpoints, level.cardCount];
+
+  const validAnswers = answers.every((entry, index) => {
+    if (
+      !entry ||
+      entry.isCorrect !== true ||
+      !Number.isSafeInteger(entry.userAnswer) ||
+      !Number.isSafeInteger(entry.correctAnswer) ||
+      entry.userAnswer !== entry.correctAnswer
+    ) {
+      return false;
+    }
+
+    const expectedPosition = expectedPositions[index];
+
+    const shouldBeFinal = index === answers.length - 1;
+
+    return (
+      entry.position === expectedPosition && entry.isFinal === shouldBeFinal
+    );
+  });
+
+  if (!validAnswers) {
+    return false;
+  }
+
+  const finalAnswer = answers[answers.length - 1];
+
+  if (
+    finalAnswer.userAnswer !== result.userAnswer ||
+    finalAnswer.correctAnswer !== result.correctAnswer
+  ) {
+    return false;
+  }
+
+  return true;
+}
+
+/* ========================================
+   RUNNING COUNT RESULTS
+======================================== */
+
 export function registerRunningCountResult(progress, levelId, result) {
   const level = COURSE_LEVELS.find((item) => item.id === levelId);
+
+  // Validate level and result.
 
   if (
     !level ||
@@ -130,10 +231,18 @@ export function registerRunningCountResult(progress, levelId, result) {
     !isLevelUnlocked(progress, levelId) ||
     !result ||
     result.isCorrect !== true ||
+    !Number.isSafeInteger(result.userAnswer) ||
+    !Number.isSafeInteger(result.correctAnswer) ||
     result.userAnswer !== result.correctAnswer ||
     result.cardCount !== level.cardCount ||
     result.deckCount !== level.deckCount
   ) {
+    return progress;
+  }
+
+  // Validate every checkpoint when required.
+
+  if (level.checkpoints && !validateCheckpointResult(level, result)) {
     return progress;
   }
 

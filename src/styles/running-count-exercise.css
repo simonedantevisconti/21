@@ -4,6 +4,10 @@
   margin-inline: auto;
 }
 
+/* ========================================
+   HEADER
+======================================== */
+
 .running-exercise-header {
   display: flex;
   flex-direction: column;
@@ -24,6 +28,10 @@
   text-transform: uppercase;
 }
 
+/* ========================================
+   MAIN PANEL
+======================================== */
+
 .running-panel {
   display: flex;
   flex-direction: column;
@@ -42,7 +50,9 @@
   font-size: 14px;
 }
 
-/* Cards */
+/* ========================================
+   PLAYING CARDS
+======================================== */
 
 .running-card-area {
   display: flex;
@@ -51,7 +61,13 @@
   padding-block: 12px;
 }
 
-/* Information */
+.running-card-area .playing-card {
+  max-width: 100%;
+}
+
+/* ========================================
+   INFORMATION GRID
+======================================== */
 
 .running-info-grid {
   display: grid;
@@ -78,6 +94,7 @@
   font-family: var(--font-title);
   font-size: 32px;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .running-info-grid span {
@@ -85,7 +102,9 @@
   font-size: 11px;
 }
 
-/* Stars */
+/* ========================================
+   STARS
+======================================== */
 
 .running-stars {
   display: flex;
@@ -103,7 +122,9 @@
   text-transform: uppercase;
 }
 
-/* Instructions */
+/* ========================================
+   INSTRUCTIONS
+======================================== */
 
 .running-instructions {
   display: flex;
@@ -128,7 +149,9 @@
   color: #eab308;
 }
 
-/* Countdown */
+/* ========================================
+   COUNTDOWN
+======================================== */
 
 .running-countdown {
   align-items: center;
@@ -146,7 +169,9 @@
   width: 100%;
 }
 
-/* Training */
+/* ========================================
+   ACTIVE TRAINING
+======================================== */
 
 .running-speed-label {
   align-self: center;
@@ -171,13 +196,85 @@
   border: none;
   color: var(--color-text-muted);
   font-size: 13px;
+  transition: var(--transition);
 }
 
 .running-abandon:hover {
   color: var(--color-error);
 }
 
-/* Results */
+/* ========================================
+   CHECKPOINT COUNTER
+======================================== */
+
+.running-checkpoint-counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.running-checkpoint-counter span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.running-checkpoint-counter strong {
+  color: var(--color-pink);
+  font-family: var(--font-title);
+  font-size: 20px;
+}
+
+/* ========================================
+   INTERMEDIATE CHECKPOINT
+======================================== */
+
+.running-checkpoint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 14px;
+  background: rgba(219, 62, 177, 0.08);
+  border: 1px solid var(--color-pink);
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.running-checkpoint > span {
+  color: var(--color-pink);
+  font-size: 42px;
+  line-height: 1;
+}
+
+.running-checkpoint h2 {
+  color: var(--color-pink);
+  font-size: 28px;
+  text-transform: uppercase;
+}
+
+.running-checkpoint p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.running-checkpoint--final {
+  background: rgba(65, 182, 230, 0.08);
+  border-color: var(--color-blue);
+}
+
+.running-checkpoint--final > span,
+.running-checkpoint--final h2 {
+  color: var(--color-blue);
+}
+
+/* ========================================
+   FINAL RESULTS
+======================================== */
 
 .running-result {
   display: flex;
@@ -218,9 +315,17 @@
   color: var(--color-error);
 }
 
+.running-result h2 {
+  font-size: 28px;
+}
+
 .running-result p {
   font-size: 13px;
 }
+
+/* ========================================
+   REWARDS
+======================================== */
 
 .running-reward {
   display: flex;
@@ -243,7 +348,130 @@
   font-size: 12px;
 }
 
-/* Correction */
+.running-manual-result {
+  padding: 16px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.running-manual-result p {
+  color: var(--color-silver);
+  font-size: 12px;
+}
+
+/* ========================================
+   CHECKPOINT RESULTS
+======================================== */
+
+.running-checkpoint-results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.running-checkpoint-results > h3 {
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.checkpoint-result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid;
+  border-radius: 10px;
+}
+
+.checkpoint-result-item.correct {
+  border-left-color: var(--color-success);
+}
+
+.checkpoint-result-item.incorrect {
+  border-left-color: var(--color-error);
+}
+
+.checkpoint-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.checkpoint-result-header strong {
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 19px;
+}
+
+.checkpoint-result-header span {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.checkpoint-result-item.correct .checkpoint-result-header span {
+  color: var(--color-success);
+}
+
+.checkpoint-result-item.incorrect .checkpoint-result-header span {
+  color: var(--color-error);
+}
+
+.checkpoint-result-item > p {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.checkpoint-result-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.checkpoint-result-values > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 6px;
+  background: var(--color-surface);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.checkpoint-result-values span {
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.checkpoint-result-values strong {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 30px;
+}
+
+.checkpoint-result-values .positive {
+  color: var(--color-success);
+}
+
+.checkpoint-result-values .negative {
+  color: var(--color-error);
+}
+
+.checkpoint-result-item .checkpoint-result-error {
+  color: var(--color-error);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   COMPLETE CORRECTION HISTORY
+======================================== */
 
 .running-history {
   display: flex;
@@ -262,7 +490,7 @@
 }
 
 .running-history-position {
-  min-width: 18px;
+  min-width: 24px;
   color: var(--color-text-muted);
   font-size: 12px;
 }
@@ -314,9 +542,60 @@
   font-size: 26px;
 }
 
+/* Highlight checkpoint cards */
+
+.running-history-item--checkpoint {
+  border-color: var(--color-pink);
+  background: rgba(219, 62, 177, 0.05);
+}
+
+.running-history-checkpoint {
+  color: var(--color-pink);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
 @media (min-width: 768px) {
   .running-panel {
     padding: 28px;
     gap: 24px;
+  }
+
+  .running-info-grid article {
+    padding: 20px;
+  }
+
+  .running-info-grid strong {
+    font-size: 38px;
+  }
+
+  .running-info-grid span {
+    font-size: 12px;
+  }
+
+  .running-result h2 {
+    font-size: 32px;
+  }
+
+  .running-checkpoint {
+    padding: 28px;
+  }
+
+  .checkpoint-result-item {
+    padding: 20px;
+  }
+
+  .checkpoint-result-values strong {
+    font-size: 34px;
+  }
+
+  .running-history-item {
+    padding: 14px;
+    gap: 16px;
   }
 }
