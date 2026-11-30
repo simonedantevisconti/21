@@ -4,6 +4,7 @@ import DefaultLayout from "./layout/DefaultLayout";
 import Homepage from "./pages/Homepage";
 import CardsTestPage from "./pages/CardsTestPage";
 import ComponentsTestPage from "./pages/ComponentsTestPage";
+import TrainingTestPage from "./pages/TrainingTestPage";
 
 function ComingSoon({ title }) {
   return (
@@ -57,6 +58,7 @@ export default function App() {
 
         <Route path="test-cards" element={<CardsTestPage />} />
         <Route path="test-components" element={<ComponentsTestPage />} />
+        <Route path="test-training" element={<TrainingTestPage />} />
 
         <Route path="*" element={<NotFound />} />
       </Route>

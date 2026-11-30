@@ -1,0 +1,229 @@
+.training-test {
+  max-width: 700px;
+  padding-top: 30px;
+  padding-bottom: 48px;
+}
+
+.training-test > h1 {
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.training-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 18px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+/* Configuration */
+
+.training-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.training-field label {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.training-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  background-color: var(--color-background);
+  color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.training-field select:focus {
+  border-color: var(--color-blue);
+}
+
+/* Countdown */
+
+.training-countdown {
+  align-items: center;
+  text-align: center;
+}
+
+.training-countdown > strong {
+  color: var(--color-pink);
+  font-family: var(--font-title);
+  font-size: 80px;
+  line-height: 1;
+}
+
+/* Training */
+
+.training-card-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: 12px;
+}
+
+.training-message {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.training-centered {
+  text-align: center;
+}
+
+/* Results */
+
+.training-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 16px 0;
+}
+
+.training-result-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  font-size: 44px;
+}
+
+.training-result.correct .training-result-icon {
+  color: var(--color-success);
+  background-color: rgba(46, 204, 113, 0.12);
+  border: 2px solid var(--color-success);
+}
+
+.training-result.incorrect .training-result-icon {
+  color: var(--color-error);
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 2px solid var(--color-error);
+}
+
+.training-result.correct h2 {
+  color: var(--color-success);
+}
+
+.training-result.incorrect h2 {
+  color: var(--color-error);
+}
+
+.training-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.training-result-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 8px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.training-result-grid article span {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.training-result-grid article strong {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 32px;
+}
+
+/* Correction history */
+
+.training-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.training-history-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.training-history-position {
+  min-width: 18px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.training-history-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.training-history-info span {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.training-history-info strong {
+  font-size: 20px;
+}
+
+.training-history-info .positive {
+  color: var(--color-success);
+}
+
+.training-history-info .negative {
+  color: var(--color-error);
+}
+
+.training-history-info .neutral {
+  color: var(--color-silver);
+}
+
+.training-history-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 40px;
+}
+
+.training-history-total span {
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+.training-history-total strong {
+  color: var(--color-pink);
+  font-family: var(--font-title);
+  font-size: 24px;
+}
+
+@media (min-width: 768px) {
+  .training-panel {
+    padding: 28px;
+    gap: 24px;
+  }
+}
