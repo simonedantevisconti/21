@@ -16,6 +16,7 @@ import { getLevel } from "./data/levels";
 
 import CombinedCountExercise from "./components/CombinedCountExercise";
 import BlackjackQuizExercise from "./components/BlackjackQuizExercise";
+import ProbabilityQuizExercise from "./components/ProbabilityQuizExercise";
 
 function ComingSoon({ title }) {
   return (
@@ -139,6 +140,22 @@ export default function App() {
                 <BlackjackQuizExercise
                   systemId="hi-lo"
                   level={getLevel(14)}
+                  onBack={() => window.history.back()}
+                  onComplete={(result) => console.log(result)}
+                />
+              </div>
+            }
+          />
+        )}
+
+        {import.meta.env.DEV && (
+          <Route
+            path="test-probability"
+            element={
+              <div className="counting-system container">
+                <ProbabilityQuizExercise
+                  systemId="hi-lo"
+                  level={getLevel(15)}
                   onBack={() => window.history.back()}
                   onComplete={(result) => console.log(result)}
                 />

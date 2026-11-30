@@ -1,0 +1,182 @@
+.probability-formula {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 12px;
+  background: var(--color-background);
+  border: 1px solid var(--color-pink);
+  border-radius: var(--border-radius);
+}
+
+.probability-formula > strong {
+  color: var(--color-pink);
+  font-family: var(--font-title);
+  font-size: 30px;
+}
+
+.probability-formula > div {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.probability-formula span {
+  padding: 8px;
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 22px;
+}
+
+.probability-formula span:first-child {
+  border-bottom: 2px solid var(--color-white);
+}
+
+/* Calculators */
+
+.probability-calculator {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 20px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.probability-calculator > p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.probability-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.probability-range > span,
+.probability-select > span {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.probability-range > strong {
+  color: var(--color-pink);
+  font-family: var(--font-title);
+  font-size: 24px;
+}
+
+.probability-range > input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--color-pink);
+  cursor: pointer;
+}
+
+.probability-select {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.probability-select > select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: var(--color-surface);
+  color: var(--color-white);
+  border: 1px solid var(--color-blue);
+  border-radius: 10px;
+}
+
+/* Results */
+
+.probability-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.probability-result-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 110px;
+  padding: 14px 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.probability-result-grid article > span {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.probability-result-grid article > strong {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: clamp(24px, 6vw, 36px);
+  overflow-wrap: anywhere;
+}
+
+.probability-theory .positive {
+  color: var(--color-success);
+}
+
+.probability-theory .negative {
+  color: var(--color-error);
+}
+
+/* Probability distribution */
+
+.probability-distribution {
+  display: flex;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-border);
+}
+
+.probability-win-bar {
+  height: 100%;
+  background: var(--color-success);
+  transition: var(--transition);
+}
+
+.probability-loss-bar {
+  height: 100%;
+  background: var(--color-error);
+  transition: var(--transition);
+}
+
+.probability-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.probability-calculator .probability-disclaimer {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .probability-calculator {
+    padding: 28px;
+  }
+
+  .probability-result-grid article {
+    min-height: 125px;
+  }
+}

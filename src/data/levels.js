@@ -162,10 +162,12 @@ export const COURSE_LEVELS = [
   {
     id: 15,
     title: "Probabilità e puntate",
-    description: "Studia probabilità, varianza e rischio.",
+    description: "Comprendi probabilità, valore atteso, pagamenti e rischio.",
     type: "betting-theory",
     category: "simulation",
-    available: false,
+    questionCount: 15,
+    minimumAccuracy: 90,
+    available: true,
     stars: false,
   },
   {

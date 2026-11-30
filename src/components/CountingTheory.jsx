@@ -4,6 +4,7 @@ import DeckShoe from "./DeckShoe";
 import TrueCountTheory from "./TrueCountTheory";
 import AceSideCountTheory from "./AceSideCountTheory";
 import BlackjackTheory from "./BlackjackTheory";
+import ProbabilityTheory from "./ProbabilityTheory";
 
 import { RANKS, getCard } from "../data/cards";
 
@@ -215,6 +216,8 @@ export default function CountingTheory({ systemId, onStart }) {
       <AceSideCountTheory systemId={systemId} />
 
       <BlackjackTheory />
+
+      <ProbabilityTheory />
 
       <section className="theory-section">
         <h2>Consigli per allenarti</h2>
