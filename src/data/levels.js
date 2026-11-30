@@ -139,10 +139,12 @@ export const COURSE_LEVELS = [
   {
     id: 13,
     title: "Conteggio combinato",
-    description: "Combina Running Count e True Count.",
+    description: "Combina Running Count, stima dei mazzi e True Count.",
     type: "combined-count",
     category: "advanced",
-    available: false,
+    questionCount: 15,
+    minimumAccuracy: 90,
+    available: true,
     stars: false,
   },
   {

@@ -9,6 +9,7 @@ import CourseStatistics from "../components/CourseStatistics";
 import RunningCountExercise from "../components/RunningCountExercise";
 import DeckEstimationExercise from "../components/DeckEstimationExercise";
 import TrueCountExercise from "../components/TrueCountExercise";
+import CombinedCountExercise from "../components/CombinedCountExercise";
 
 import { getCountingSystem } from "../data/countingSystems";
 
@@ -48,6 +49,7 @@ const TABS = [
 const QUIZ_COMPONENTS = {
   "deck-estimation": DeckEstimationExercise,
   "true-count": TrueCountExercise,
+  "combined-count": CombinedCountExercise,
 };
 
 export default function CountingSystemPage({ systemId }) {

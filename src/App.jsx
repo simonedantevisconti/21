@@ -14,6 +14,8 @@ import TrueCountExercise from "./components/TrueCountExercise";
 import DeckEstimationExercise from "./components/DeckEstimationExercise";
 import { getLevel } from "./data/levels";
 
+import CombinedCountExercise from "./components/CombinedCountExercise";
+
 function ComingSoon({ title }) {
   return (
     <section className="container" style={{ paddingBlock: "40px" }}>
@@ -105,6 +107,21 @@ export default function App() {
                 <TrueCountExercise
                   systemId="hi-lo"
                   level={getLevel(12)}
+                  onBack={() => window.history.back()}
+                  onComplete={(result) => console.log(result)}
+                />
+              </div>
+            }
+          />
+        )}
+        {import.meta.env.DEV && (
+          <Route
+            path="test-combined-count"
+            element={
+              <div className="counting-system container">
+                <CombinedCountExercise
+                  systemId="hi-lo"
+                  level={getLevel(13)}
                   onBack={() => window.history.back()}
                   onComplete={(result) => console.log(result)}
                 />
