@@ -173,10 +173,12 @@ export const COURSE_LEVELS = [
   {
     id: 16,
     title: "Simulazione del tavolo",
-    description: "Metti alla prova le competenze acquisite.",
+    description: "Metti alla prova le competenze acquisite al tavolo virtuale.",
     type: "table-simulation",
     category: "simulation",
-    available: false,
+    questionCount: 10,
+    minimumAccuracy: 90,
+    available: true,
     stars: false,
   },
 ];
