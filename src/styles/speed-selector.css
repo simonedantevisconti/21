@@ -1,0 +1,82 @@
+.speed-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.speed-selector > h3 {
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.speed-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.speed-option {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 90px;
+  padding: 14px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background-color: var(--color-surface);
+  color: var(--color-white);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.speed-option strong {
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.speed-option span {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.speed-option--manual strong {
+  color: var(--color-silver);
+}
+
+.speed-option--easy strong {
+  color: var(--color-success);
+}
+
+.speed-option--medium strong {
+  color: var(--color-blue);
+}
+
+.speed-option--hard strong {
+  color: var(--color-pink);
+}
+
+.speed-option.active {
+  border-color: var(--color-pink);
+  background-color: rgba(219, 62, 177, 0.1);
+  box-shadow: 0 0 14px rgba(219, 62, 177, 0.15);
+}
+
+.speed-option:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .speed-option:hover:not(:disabled) {
+    border-color: var(--color-blue);
+  }
+}
+
+@media (min-width: 768px) {
+  .speed-selector-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

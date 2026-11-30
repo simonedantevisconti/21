@@ -1,0 +1,92 @@
+.numeric-keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+.numeric-keypad-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 100px;
+  padding: 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.numeric-keypad-label {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.numeric-keypad-display strong {
+  font-family: var(--font-title);
+  color: var(--color-blue);
+  font-size: 46px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.numeric-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.numeric-key {
+  min-height: 58px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-surface);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 27px;
+  font-weight: 500;
+  touch-action: manipulation;
+  transition: var(--transition);
+}
+
+.numeric-key--special {
+  color: var(--color-pink);
+}
+
+.numeric-key:active:not(:disabled) {
+  background-color: var(--color-pink);
+  color: var(--color-black);
+  transform: scale(0.95);
+}
+
+.numeric-keypad-clear {
+  min-height: 40px;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.numeric-keypad-confirm {
+  width: 100%;
+  min-height: 54px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@media (hover: hover) {
+  .numeric-key:hover:not(:disabled) {
+    border-color: var(--color-pink);
+    background-color: var(--color-surface-hover);
+  }
+
+  .numeric-keypad-clear:hover:not(:disabled) {
+    color: var(--color-pink);
+  }
+}
