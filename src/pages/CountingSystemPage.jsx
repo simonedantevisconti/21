@@ -6,11 +6,10 @@ import ProgressBar from "../components/ProgressBar";
 import CardRecognition from "../components/CardRecognition";
 import CoursePath from "../components/CoursePath";
 import CourseStatistics from "../components/CourseStatistics";
+import RunningCountExercise from "../components/RunningCountExercise";
 
 import { getCountingSystem } from "../data/countingSystems";
-
 import { getCountingTheory } from "../data/theory";
-
 import { getLevel } from "../data/levels";
 
 import {
@@ -18,6 +17,8 @@ import {
   completeLevel,
   getCourseStatistics,
   isLevelUnlocked,
+  getLevelStars,
+  registerRunningCountResult,
 } from "../utils/courseProgress";
 
 import "../styles/counting-system.css";
@@ -96,7 +97,17 @@ export default function CountingSystemPage({ systemId }) {
     setProgress((previous) => completeLevel(previous, levelId));
   }
 
-  // Recognition exercise
+  function handleRunningCountResult(levelId, result) {
+    if (result.systemId !== systemId) {
+      return;
+    }
+
+    setProgress((previous) =>
+      registerRunningCountResult(previous, levelId, result),
+    );
+  }
+
+  /* Recognition exercise */
 
   if (activeLevel?.type === "recognition") {
     return (
@@ -111,7 +122,26 @@ export default function CountingSystemPage({ systemId }) {
     );
   }
 
-  // Course page
+  /* Running Count exercise */
+
+  if (activeLevel?.type === "running-count") {
+    return (
+      <div className="counting-system container">
+        <RunningCountExercise
+          key={`${systemId}-${activeLevel.id}`}
+          systemId={systemId}
+          level={activeLevel}
+          earnedStars={getLevelStars(progress, activeLevel.id)}
+          onBack={closeExercise}
+          onComplete={(result) =>
+            handleRunningCountResult(activeLevel.id, result)
+          }
+        />
+      </div>
+    );
+  }
+
+  /* Course page */
 
   return (
     <div className="counting-system container">

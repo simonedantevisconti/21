@@ -119,3 +119,41 @@ export function getCourseStatistics(progress) {
     earnedStars,
   };
 }
+
+export function registerRunningCountResult(progress, levelId, result) {
+  const level = COURSE_LEVELS.find((item) => item.id === levelId);
+
+  if (
+    !level ||
+    !level.available ||
+    level.type !== "running-count" ||
+    !isLevelUnlocked(progress, levelId) ||
+    !result ||
+    result.isCorrect !== true ||
+    result.userAnswer !== result.correctAnswer ||
+    result.cardCount !== level.cardCount ||
+    result.deckCount !== level.deckCount
+  ) {
+    return progress;
+  }
+
+  const speedId = result.speedId;
+
+  // Manual mode does not award stars.
+
+  if (!STAR_SPEEDS.includes(speedId)) {
+    return progress;
+  }
+
+  // Award the star for the selected speed.
+
+  let updatedProgress = awardLevelStar(progress, levelId, speedId);
+
+  // Easy unlocks the next level.
+
+  if (speedId === "easy") {
+    updatedProgress = completeLevel(updatedProgress, levelId);
+  }
+
+  return updatedProgress;
+}

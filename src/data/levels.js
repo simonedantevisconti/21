@@ -18,7 +18,7 @@ export const COURSE_LEVELS = [
     category: "fundamentals",
     cardCount: 10,
     deckCount: 1,
-    available: false,
+    available: true,
     stars: true,
   },
   {
@@ -29,7 +29,7 @@ export const COURSE_LEVELS = [
     category: "fundamentals",
     cardCount: 20,
     deckCount: 1,
-    available: false,
+    available: true,
     stars: true,
   },
   {
@@ -40,7 +40,7 @@ export const COURSE_LEVELS = [
     category: "fundamentals",
     cardCount: 30,
     deckCount: 1,
-    available: false,
+    available: true,
     stars: true,
   },
   {
@@ -51,7 +51,7 @@ export const COURSE_LEVELS = [
     category: "fundamentals",
     cardCount: 40,
     deckCount: 1,
-    available: false,
+    available: true,
     stars: true,
   },
   {
