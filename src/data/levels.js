@@ -63,7 +63,7 @@ export const COURSE_LEVELS = [
     cardCount: 52,
     deckCount: 1,
     checkpoints: true,
-    available: false,
+    available: true,
     stars: true,
   },
   {
@@ -75,7 +75,7 @@ export const COURSE_LEVELS = [
     cardCount: 104,
     deckCount: 2,
     checkpoints: true,
-    available: false,
+    available: true,
     stars: true,
   },
   {
@@ -87,7 +87,7 @@ export const COURSE_LEVELS = [
     cardCount: 156,
     deckCount: 3,
     checkpoints: true,
-    available: false,
+    available: true,
     stars: true,
   },
   {
@@ -99,7 +99,7 @@ export const COURSE_LEVELS = [
     cardCount: 312,
     deckCount: 6,
     checkpoints: true,
-    available: false,
+    available: true,
     stars: true,
   },
   {
@@ -111,7 +111,7 @@ export const COURSE_LEVELS = [
     cardCount: 416,
     deckCount: 8,
     checkpoints: true,
-    available: false,
+    available: true,
     stars: true,
   },
   {
