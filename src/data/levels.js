@@ -149,11 +149,14 @@ export const COURSE_LEVELS = [
   },
   {
     id: 14,
-    title: "Strategia base",
-    description: "Studia le decisioni del blackjack.",
+    title: "Regole del blackjack",
+    description:
+      "Impara a valutare le mani e conoscere le azioni del blackjack.",
     type: "basic-strategy",
     category: "simulation",
-    available: false,
+    questionCount: 15,
+    minimumAccuracy: 90,
+    available: true,
     stars: false,
   },
   {

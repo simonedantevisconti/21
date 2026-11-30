@@ -1,0 +1,122 @@
+.blackjack-value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.blackjack-value-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 100px;
+  padding: 14px 6px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.blackjack-value-grid strong {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 25px;
+}
+
+.blackjack-value-grid span {
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.blackjack-hand-examples {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.blackjack-hand-examples article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 10px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.blackjack-example-cards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blackjack-hand-examples article > strong {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 26px;
+}
+
+.blackjack-hand-examples article > .positive {
+  color: var(--color-success);
+}
+
+.blackjack-hand-examples article > .negative {
+  color: var(--color-error);
+}
+
+.blackjack-hand-examples article > p {
+  font-size: 12px;
+}
+
+/* Actions */
+
+.blackjack-actions-theory {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.blackjack-actions-theory article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-pink);
+  border-radius: 10px;
+}
+
+.blackjack-actions-theory strong {
+  color: var(--color-blue);
+  font-family: var(--font-title);
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.blackjack-actions-theory span {
+  color: var(--color-pink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.blackjack-actions-theory p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .blackjack-hand-examples,
+  .blackjack-actions-theory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .blackjack-value-grid strong {
+    font-size: 32px;
+  }
+}

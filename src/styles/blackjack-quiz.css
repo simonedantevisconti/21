@@ -1,0 +1,150 @@
+.blackjack-quiz-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+/* CARTE */
+
+.blackjack-quiz .blackjack-quiz-cards {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding-block: 20px;
+}
+
+.blackjack-quiz-cards .playing-card {
+  flex-shrink: 0;
+}
+
+/* DOMANDA */
+
+.blackjack-quiz .blackjack-quiz-question {
+  color: var(--color-white);
+  font-size: clamp(22px, 5vw, 30px);
+  line-height: 1.4;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* GRIGLIA RISPOSTE */
+
+.blackjack-quiz .blackjack-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+/* PULSANTI RISPOSTE */
+
+.blackjack-quiz .blackjack-quiz-answer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  min-height: 90px;
+  padding: 16px 10px;
+
+  background: var(--color-background);
+  color: var(--color-white);
+
+  border: 1px solid var(--color-blue);
+  border-radius: var(--border-radius);
+
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+
+  overflow-wrap: anywhere;
+  transition: var(--transition);
+  touch-action: manipulation;
+}
+
+/* RISPOSTE TESTUALI */
+
+.blackjack-quiz .blackjack-quiz-answer--text {
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* FEEDBACK */
+
+.blackjack-quiz .blackjack-quiz-answer:disabled {
+  opacity: 1;
+}
+
+.blackjack-quiz .blackjack-quiz-answer.correct {
+  color: var(--color-success);
+  border-color: var(--color-success);
+  background: rgba(46, 204, 113, 0.1);
+}
+
+.blackjack-quiz .blackjack-quiz-answer.incorrect {
+  color: var(--color-error);
+  border-color: var(--color-error);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.blackjack-quiz .blackjack-quiz-answer.muted {
+  opacity: 0.35;
+  border-color: var(--color-border);
+}
+
+.blackjack-quiz .blackjack-quiz-answer:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.blackjack-quiz .deck-estimation-feedback p {
+  line-height: 1.7;
+}
+
+/* STORICO */
+
+.blackjack-history-cards {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-block: 8px;
+}
+
+.blackjack-history-cards .playing-card {
+  width: 42px;
+}
+
+/* HOVER */
+
+@media (hover: hover) {
+  .blackjack-quiz .blackjack-quiz-answer:hover:not(:disabled) {
+    border-color: var(--color-pink);
+    color: var(--color-pink);
+    background: rgba(219, 62, 177, 0.06);
+  }
+}
+
+/* DESKTOP */
+
+@media (min-width: 768px) {
+  .blackjack-quiz .blackjack-quiz-cards {
+    gap: 16px;
+  }
+
+  .blackjack-quiz .blackjack-quiz-answer {
+    min-height: 105px;
+    font-size: 30px;
+  }
+
+  .blackjack-quiz .blackjack-quiz-answer--text {
+    font-size: 16px;
+  }
+}

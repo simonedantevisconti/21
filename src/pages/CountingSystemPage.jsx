@@ -10,6 +10,7 @@ import RunningCountExercise from "../components/RunningCountExercise";
 import DeckEstimationExercise from "../components/DeckEstimationExercise";
 import TrueCountExercise from "../components/TrueCountExercise";
 import CombinedCountExercise from "../components/CombinedCountExercise";
+import BlackjackQuizExercise from "../components/BlackjackQuizExercise";
 
 import { getCountingSystem } from "../data/countingSystems";
 
@@ -50,6 +51,7 @@ const QUIZ_COMPONENTS = {
   "deck-estimation": DeckEstimationExercise,
   "true-count": TrueCountExercise,
   "combined-count": CombinedCountExercise,
+  "basic-strategy": BlackjackQuizExercise,
 };
 
 export default function CountingSystemPage({ systemId }) {
