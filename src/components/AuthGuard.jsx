@@ -1,8 +1,10 @@
+import { Fragment } from "react";
+
 import useAuth from "../hooks/useAuth";
 import LoginPage from "../pages/LoginPage";
 
 export default function AuthGuard({ children }) {
-  const { loading, isAuthorized } = useAuth();
+  const { user, loading, isAuthorized } = useAuth();
 
   if (loading) {
     return (
@@ -24,5 +26,5 @@ export default function AuthGuard({ children }) {
     return <LoginPage />;
   }
 
-  return children;
+  return <Fragment key={user.uid}>{children}</Fragment>;
 }

@@ -13,15 +13,15 @@ import CombinedCountExercise from "../components/CombinedCountExercise";
 import BlackjackQuizExercise from "../components/BlackjackQuizExercise";
 import ProbabilityQuizExercise from "../components/ProbabilityQuizExercise";
 import TableSimulationExercise from "../components/TableSimulationExercise";
+import ProgressSyncStatus from "../components/ProgressSyncStatus";
+
+import useCourseProgress from "../hooks/useCourseProgress";
 
 import { getCountingSystem } from "../data/countingSystems";
-
 import { getCountingTheory } from "../data/theory";
-
 import { getLevel } from "../data/levels";
 
 import {
-  createCourseProgress,
   completeLevel,
   getCourseStatistics,
   isLevelUnlocked,
@@ -63,7 +63,17 @@ export default function CountingSystemPage({ systemId }) {
 
   const [activeLevelId, setActiveLevelId] = useState(null);
 
-  const [progress, setProgress] = useState(createCourseProgress);
+  const {
+    progress,
+    loading,
+    saving,
+    fromCache,
+    readError,
+    writeError,
+    saveProgress,
+    retrySaving,
+    retryLoading,
+  } = useCourseProgress(systemId);
 
   const system = getCountingSystem(systemId);
   const theory = getCountingTheory(systemId);
@@ -82,6 +92,44 @@ export default function CountingSystemPage({ systemId }) {
     );
   }
 
+  if (loading) {
+    return (
+      <div className="container progress-loading" role="status">
+        <span className="progress-sync-spinner" />
+
+        <h2>Caricamento progressi</h2>
+
+        <p>Connessione al tuo percorso personale...</p>
+
+        <Link to="/" className="btn btn-secondary">
+          Torna alla homepage
+        </Link>
+      </div>
+    );
+  }
+
+  if (readError) {
+    return (
+      <div className="container progress-loading">
+        <h2>Errore di sincronizzazione</h2>
+
+        <p>{readError}</p>
+
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={retryLoading}
+        >
+          Riprova
+        </button>
+
+        <Link to="/" className="btn btn-secondary">
+          Torna alla homepage
+        </Link>
+      </div>
+    );
+  }
+
   function scrollToTop() {
     window.scrollTo({
       top: 0,
@@ -90,28 +138,41 @@ export default function CountingSystemPage({ systemId }) {
   }
 
   function changeTab(tabId) {
+    if (saving || writeError) return;
+
     setActiveTab(tabId);
     setActiveLevelId(null);
+
     scrollToTop();
   }
 
   function openLevel(level) {
-    if (!level.available || !isLevelUnlocked(progress, level.id)) {
+    if (
+      saving ||
+      writeError ||
+      fromCache ||
+      !level.available ||
+      !isLevelUnlocked(progress, level.id)
+    ) {
       return;
     }
 
     setActiveLevelId(level.id);
+
     scrollToTop();
   }
 
   function closeExercise() {
+    if (saving || writeError) return;
+
     setActiveLevelId(null);
     setActiveTab("path");
+
     scrollToTop();
   }
 
   function handleLevelComplete(levelId) {
-    setProgress((previous) => completeLevel(previous, levelId));
+    return saveProgress((previous) => completeLevel(previous, levelId));
   }
 
   function handleRunningCountResult(levelId, result) {
@@ -119,7 +180,7 @@ export default function CountingSystemPage({ systemId }) {
       return;
     }
 
-    setProgress((previous) =>
+    return saveProgress((previous) =>
       registerRunningCountResult(previous, levelId, result),
     );
   }
@@ -146,14 +207,25 @@ export default function CountingSystemPage({ systemId }) {
       return;
     }
 
-    handleLevelComplete(levelId);
+    return handleLevelComplete(levelId);
   }
+
+  const syncStatus = (
+    <ProgressSyncStatus
+      saving={saving}
+      fromCache={fromCache}
+      error={writeError}
+      onRetry={retrySaving}
+    />
+  );
 
   /* RICONOSCIMENTO */
 
   if (activeLevel?.type === "recognition") {
     return (
       <div className="counting-system container">
+        {syncStatus}
+
         <CardRecognition
           systemId={systemId}
           cardCount={activeLevel.cardCount}
@@ -169,6 +241,8 @@ export default function CountingSystemPage({ systemId }) {
   if (activeLevel?.type === "running-count") {
     return (
       <div className="counting-system container">
+        {syncStatus}
+
         <RunningCountExercise
           key={`${systemId}-${activeLevel.id}`}
           systemId={systemId}
@@ -190,6 +264,8 @@ export default function CountingSystemPage({ systemId }) {
   if (QuizComponent) {
     return (
       <div className="counting-system container">
+        {syncStatus}
+
         <QuizComponent
           key={`${systemId}-${activeLevel.id}`}
           systemId={systemId}
@@ -230,6 +306,8 @@ export default function CountingSystemPage({ systemId }) {
           showPercentage
           showCount={false}
         />
+
+        {syncStatus}
       </section>
 
       <nav
@@ -241,6 +319,7 @@ export default function CountingSystemPage({ systemId }) {
             key={tab.id}
             type="button"
             aria-pressed={activeTab === tab.id}
+            disabled={saving || Boolean(writeError)}
             className={[
               "counting-system-tab",
               activeTab === tab.id ? "active" : "",

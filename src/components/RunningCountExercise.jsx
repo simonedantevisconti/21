@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import useTraining from "../hooks/useTraining";
 
@@ -71,14 +71,27 @@ export default function RunningCountExercise({
   }
 
   function handleFinish(action) {
-    if (training.result) {
-      onComplete?.(training.result);
-    }
-
     action();
   }
 
   const result = training.result;
+
+  const reportedResult = useRef(null);
+
+  useEffect(() => {
+    if (!result) {
+      reportedResult.current = null;
+      return;
+    }
+
+    if (!training.isFinished || reportedResult.current === result) {
+      return;
+    }
+
+    reportedResult.current = result;
+
+    onComplete?.(result);
+  }, [result, training.isFinished, onComplete]);
 
   const resultSpeed = result ? getTrainingSpeed(result.speedId) : null;
 
