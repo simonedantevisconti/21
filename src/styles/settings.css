@@ -1,0 +1,139 @@
+.settings-page {
+  max-width: 800px;
+  padding-top: 40px;
+  padding-bottom: 60px;
+}
+
+.settings-intro {
+  margin-bottom: 32px;
+}
+
+.settings-eyebrow {
+  display: block;
+  color: var(--color-pink);
+  font-family: var(--font-title);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.settings-intro h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+}
+
+.settings-card h2 {
+  font-size: 24px;
+}
+
+.settings-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.settings-avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--color-blue);
+}
+
+.settings-avatar-fallback {
+  display: grid;
+  place-items: center;
+  background: var(--gradient-vice);
+  color: var(--color-black);
+  font-size: 26px;
+  font-family: var(--font-title);
+}
+
+.settings-profile-details {
+  min-width: 0;
+}
+
+.settings-profile-details h3 {
+  color: var(--color-text);
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.settings-profile-details p {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.settings-account-status {
+  display: inline-block;
+  color: var(--color-success);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.settings-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+  font-size: 13px;
+}
+
+.settings-info-row span {
+  color: var(--color-text-muted);
+}
+
+.settings-info-row strong {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.settings-coming-soon {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.settings-logout {
+  align-self: flex-start;
+}
+
+.settings-error {
+  color: var(--color-error);
+}
+
+@media (max-width: 480px) {
+  .settings-page {
+    padding-top: 28px;
+  }
+
+  .settings-intro h1 {
+    font-size: 32px;
+  }
+
+  .settings-card {
+    padding: 20px;
+  }
+
+  .settings-logout {
+    width: 100%;
+  }
+}

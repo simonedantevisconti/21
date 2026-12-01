@@ -8,6 +8,7 @@ import CountingSystemPage from "./pages/CountingSystemPage";
 import CardsTestPage from "./pages/CardsTestPage";
 import ComponentsTestPage from "./pages/ComponentsTestPage";
 import TrainingTestPage from "./pages/TrainingTestPage";
+import SettingsPage from "./pages/SettingsPage";
 
 import TrueCountExercise from "./components/TrueCountExercise";
 
@@ -74,10 +75,7 @@ export default function App() {
           element={<ComingSoon title="Allenamento libero" />}
         />
 
-        <Route
-          path="impostazioni"
-          element={<ComingSoon title="Impostazioni" />}
-        />
+        <Route path="impostazioni" element={<SettingsPage />} />
 
         {/* Rotte temporanee di test */}
 
