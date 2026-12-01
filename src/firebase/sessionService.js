@@ -91,3 +91,32 @@ export function subscribeToRecentSessions(
     onError,
   );
 }
+
+export async function saveFreeTrainingSession(uid, session) {
+  if (!uid || !session?.sessionId || session.mode !== "free") {
+    throw new Error("Sessione libera non valida.");
+  }
+
+  const reference = doc(db, "users", uid, "sessions", session.sessionId);
+
+  return runTransaction(db, async (transaction) => {
+    const snapshot = await transaction.get(reference);
+
+    if (snapshot.exists()) {
+      return {
+        saved: true,
+        duplicate: true,
+      };
+    }
+
+    transaction.set(reference, {
+      ...session,
+      createdAt: serverTimestamp(),
+    });
+
+    return {
+      saved: true,
+      duplicate: false,
+    };
+  });
+}

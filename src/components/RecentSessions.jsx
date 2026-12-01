@@ -75,7 +75,9 @@ export default function RecentSessions() {
               <p>
                 {SYSTEM_NAMES[session.systemId]}
                 {" · "}
-                Livello {session.levelId}
+                {session.mode === "free"
+                  ? "Allenamento libero"
+                  : `Livello ${session.levelId}`}
                 {session.speedId && ` · ${session.speedId}`}
               </p>
             </div>

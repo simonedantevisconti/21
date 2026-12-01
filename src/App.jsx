@@ -9,6 +9,7 @@ import CardsTestPage from "./pages/CardsTestPage";
 import ComponentsTestPage from "./pages/ComponentsTestPage";
 import TrainingTestPage from "./pages/TrainingTestPage";
 import SettingsPage from "./pages/SettingsPage";
+import TrainingPage from "./pages/TrainingPage";
 
 import TrueCountExercise from "./components/TrueCountExercise";
 
@@ -19,16 +20,6 @@ import CombinedCountExercise from "./components/CombinedCountExercise";
 import BlackjackQuizExercise from "./components/BlackjackQuizExercise";
 import ProbabilityQuizExercise from "./components/ProbabilityQuizExercise";
 import TableSimulationExercise from "./components/TableSimulationExercise";
-
-function ComingSoon({ title }) {
-  return (
-    <section className="container" style={{ paddingBlock: "40px" }}>
-      <h1>{title}</h1>
-
-      <p style={{ marginTop: "12px" }}>Sezione in preparazione.</p>
-    </section>
-  );
-}
 
 function NotFound() {
   return (
@@ -70,10 +61,7 @@ export default function App() {
           element={<CountingSystemPage key="zen-count" systemId="zen-count" />}
         />
 
-        <Route
-          path="allenamento"
-          element={<ComingSoon title="Allenamento libero" />}
-        />
+        <Route path="allenamento" element={<TrainingPage />} />
 
         <Route path="impostazioni" element={<SettingsPage />} />
 

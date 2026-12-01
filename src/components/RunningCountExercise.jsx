@@ -20,6 +20,7 @@ export default function RunningCountExercise({
   systemId,
   level,
   earnedStars = [],
+  freeMode = false,
   onBack,
   onComplete,
 }) {
@@ -82,7 +83,11 @@ export default function RunningCountExercise({
 
   const resultSpeed = result ? getTrainingSpeed(result.speedId) : null;
 
-  const earnsStar = result?.isCorrect && result.speedId !== "manual";
+  const earnsStar =
+    !freeMode && result?.isCorrect && result.speedId !== "manual";
+
+  const unlocksNextLevel =
+    !freeMode && result?.isCorrect && result.speedId === "easy";
 
   const unlocksNextLevel = result?.isCorrect && result.speedId === "easy";
 
@@ -98,7 +103,8 @@ export default function RunningCountExercise({
     <div className="running-exercise">
       <header className="running-exercise-header">
         <span>
-          {system.name} — LIVELLO {level.id}
+          {system.name} —{" "}
+          {freeMode ? "ALLENAMENTO LIBERO" : `LIVELLO ${level.id}`}
         </span>
 
         <h1>{level.title}</h1>
@@ -140,11 +146,13 @@ export default function RunningCountExercise({
             )}
           </div>
 
-          <div className="running-stars">
-            <h3>Stelle ottenute</h3>
+          {!freeMode && (
+            <div className="running-stars">
+              <h3>Stelle ottenute</h3>
 
-            <LevelStars earnedStars={earnedStars} />
-          </div>
+              <LevelStars earnedStars={earnedStars} />
+            </div>
+          )}
 
           <SpeedSelector value={speedId} onChange={setSpeedId} />
 
@@ -182,7 +190,9 @@ export default function RunningCountExercise({
               <p>La risposta deve essere esatta per ottenere la stella.</p>
             )}
 
-            <p>Supera Easy per sbloccare il livello successivo.</p>
+            {!freeMode && (
+              <p>Supera Easy per sbloccare il livello successivo.</p>
+            )}
 
             {speedId === "manual" && (
               <p className="running-warning">
