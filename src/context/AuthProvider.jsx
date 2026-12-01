@@ -90,7 +90,7 @@ export default function AuthProvider({ children }) {
     return unsubscribe;
   }, []);
 
-  const isAuthorized = Boolean(user && emailVerified);
+  const isAuthorized = Boolean(user);
 
   function clearFeedback() {
     setError("");
@@ -142,9 +142,7 @@ export default function AuthProvider({ children }) {
         displayName: name.trim(),
       });
 
-      await sendEmailVerification(credential.user);
-
-      setMessage("Account creato! Controlla la tua casella email.");
+      setMessage("Account creato correttamente!");
     });
   }
 

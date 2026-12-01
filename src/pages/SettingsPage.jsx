@@ -55,7 +55,7 @@ export default function SettingsPage() {
 
             <p>{user?.email}</p>
 
-            <span className="settings-account-status">Email verificata</span>
+            <span className="settings-account-status">Account attivo</span>
           </div>
         </div>
 
