@@ -89,8 +89,6 @@ export default function RunningCountExercise({
   const unlocksNextLevel =
     !freeMode && result?.isCorrect && result.speedId === "easy";
 
-  const unlocksNextLevel = result?.isCorrect && result.speedId === "easy";
-
   const displayedStars = earnsStar
     ? [...new Set([...earnedStars, result.speedId])]
     : earnedStars;
@@ -177,8 +175,9 @@ export default function RunningCountExercise({
                 </p>
 
                 <p>
-                  Per ottenere la stella dovrai rispondere correttamente a tutte
-                  le verifiche, compresa quella finale.
+                  {freeMode
+                    ? "Rispondi correttamente a tutte le verifiche."
+                    : "Per ottenere la stella dovrai rispondere correttamente a tutte le verifiche, compresa quella finale."}
                 </p>
 
                 <p>
@@ -187,14 +186,18 @@ export default function RunningCountExercise({
                 </p>
               </>
             ) : (
-              <p>La risposta deve essere esatta per ottenere la stella.</p>
+              <p>
+                {freeMode
+                  ? "Inserisci il conteggio finale corretto."
+                  : "La risposta deve essere esatta per ottenere la stella."}
+              </p>
             )}
 
             {!freeMode && (
               <p>Supera Easy per sbloccare il livello successivo.</p>
             )}
 
-            {speedId === "manual" && (
+            {!freeMode && speedId === "manual" && (
               <p className="running-warning">
                 La modalità manuale non assegna stelle e non sblocca nuovi
                 livelli.
@@ -211,7 +214,7 @@ export default function RunningCountExercise({
           </button>
 
           <button type="button" className="btn btn-secondary" onClick={onBack}>
-            Torna al percorso
+            {freeMode ? "Torna alla configurazione" : "Torna al percorso"}
           </button>
         </section>
       )}
@@ -429,7 +432,11 @@ export default function RunningCountExercise({
 
           {result.isCorrect && result.speedId === "manual" && (
             <div className="running-manual-result">
-              <p>Esercizio manuale completato. Nessuna stella assegnata.</p>
+              <p>
+                {freeMode
+                  ? "Allenamento manuale completato."
+                  : "Esercizio manuale completato. Nessuna stella assegnata."}
+              </p>
             </div>
           )}
 
@@ -659,7 +666,7 @@ export default function RunningCountExercise({
             className="btn btn-secondary"
             onClick={() => handleFinish(onBack)}
           >
-            Torna al percorso
+            {freeMode ? "Torna alla configurazione" : "Torna al percorso"}
           </button>
         </section>
       )}
