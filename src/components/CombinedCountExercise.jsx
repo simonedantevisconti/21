@@ -4,6 +4,7 @@ import PlayingCard from "./PlayingCard";
 import DeckShoe from "./DeckShoe";
 import ProgressBar from "./ProgressBar";
 import NumericKeypad from "./NumericKeypad";
+import useSessionReporter from "../hooks/useSessionReporter";
 
 import {
   createCombinedRounds,
@@ -54,6 +55,7 @@ export default function CombinedCountExercise({
   const [startedAt, setStartedAt] = useState(null);
 
   const [result, setResult] = useState(null);
+  useSessionReporter(result, onComplete);
 
   const round = rounds[roundIndex];
 
@@ -157,10 +159,6 @@ export default function CombinedCountExercise({
 
     setResult(finalResult);
     setStatus("finished");
-
-    if (finalResult.passed) {
-      onComplete?.(finalResult);
-    }
   }
 
   function handleBack() {

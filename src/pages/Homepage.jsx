@@ -23,6 +23,8 @@ const statistics = [
   },
 ];
 
+import RecentSessions from "../components/RecentSessions";
+
 const courses = [
   { name: "Hi-Lo", progress: 0 },
   { name: "Hi-Opt I", progress: 0 },
@@ -90,13 +92,7 @@ export default function Homepage() {
       <section className="homepage-section">
         <h2>Ultimi allenamenti</h2>
 
-        <div className="homepage-empty-state">
-          <span className="homepage-empty-icon">♠</span>
-
-          <h3>Nessun allenamento</h3>
-
-          <p>Qui troverai lo storico dei tuoi allenamenti.</p>
-        </div>
+        <RecentSessions />
       </section>
     </div>
   );

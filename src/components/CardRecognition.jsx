@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import useRecognition from "../hooks/useRecognition";
+import useSessionReporter from "../hooks/useSessionReporter";
 
 import PlayingCard from "./PlayingCard";
 import ProgressBar from "./ProgressBar";
@@ -18,6 +19,10 @@ export default function CardRecognition({
   cardCount = 20,
 }) {
   const recognition = useRecognition();
+  useSessionReporter(
+    recognition.status === "finished" ? recognition.result : null,
+    onComplete,
+  );
 
   const [showHistory, setShowHistory] = useState(false);
 
@@ -36,15 +41,7 @@ export default function CardRecognition({
   }
 
   function handleContinue() {
-    const isLastCard = recognition.currentIndex === recognition.totalCards - 1;
-
-    const willPass = recognition.correctAnswers / recognition.totalCards >= 0.9;
-
     recognition.nextCard();
-
-    if (isLastCard && willPass) {
-      onComplete?.();
-    }
   }
 
   function getAnswerClass(value) {

@@ -15,6 +15,8 @@ import { formatDecks } from "../utils/deckEstimation";
 
 import { getCountingSystem } from "../data/countingSystems";
 
+import useSessionReporter from "../hooks/useSessionReporter";
+
 import { formatCount } from "../utils/counting";
 
 import "../styles/deck-estimation.css";
@@ -39,6 +41,7 @@ export default function TrueCountExercise({
   const [answers, setAnswers] = useState([]);
 
   const [result, setResult] = useState(null);
+  useSessionReporter(result, onComplete);
 
   const [startedAt, setStartedAt] = useState(null);
 
@@ -100,10 +103,6 @@ export default function TrueCountExercise({
 
     setResult(finalResult);
     setStatus("finished");
-
-    if (finalResult.passed) {
-      onComplete?.(finalResult);
-    }
   }
 
   function handleBack() {

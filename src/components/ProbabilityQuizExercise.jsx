@@ -3,6 +3,8 @@ import { useState } from "react";
 import ProgressBar from "./ProgressBar";
 import PlayingCard from "./PlayingCard";
 
+import useSessionReporter from "../hooks/useSessionReporter";
+
 import {
   createProbabilityQuestions,
   evaluateProbabilityAnswer,
@@ -31,6 +33,7 @@ export default function ProbabilityQuizExercise({
 
   const [answers, setAnswers] = useState([]);
   const [result, setResult] = useState(null);
+  useSessionReporter(result, onComplete);
   const [startedAt, setStartedAt] = useState(null);
 
   const question = questions[currentIndex];
@@ -88,10 +91,6 @@ export default function ProbabilityQuizExercise({
 
     setResult(finalResult);
     setStatus("finished");
-
-    if (finalResult.passed) {
-      onComplete?.(finalResult);
-    }
   }
 
   function handleBack() {

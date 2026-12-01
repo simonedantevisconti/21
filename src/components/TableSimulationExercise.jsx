@@ -5,6 +5,8 @@ import NumericKeypad from "./NumericKeypad";
 import ProgressBar from "./ProgressBar";
 import PlayingCard from "./PlayingCard";
 
+import useSessionReporter from "../hooks/useSessionReporter";
+
 import {
   createBlackjackGame,
   startBlackjackRound,
@@ -51,11 +53,16 @@ export default function TableSimulationExercise({
   const [answers, setAnswers] = useState([]);
   const [feedback, setFeedback] = useState(null);
   const [result, setResult] = useState(null);
+  const [startedAt, setStartedAt] = useState(null);
+
+  useSessionReporter(result, onComplete);
 
   function handleStart() {
     const initialGame = createBlackjackGame(systemId);
 
     setGame(startBlackjackRound(initialGame));
+
+    setStartedAt(Date.now());
 
     setAnswers([]);
     setAnswer("");
@@ -86,14 +93,15 @@ export default function TableSimulationExercise({
     if (!feedback) return;
 
     if (game.roundNumber >= SIMULATION_ROUNDS || game.credits < VIRTUAL_BET) {
-      const finalResult = getSimulationResult(answers, game);
+      const finalResult = {
+        ...getSimulationResult(answers, game),
+
+        duration:
+          startedAt === null ? null : Math.max(0, Date.now() - startedAt),
+      };
 
       setResult(finalResult);
       setStatus("finished");
-
-      if (finalResult.passed) {
-        onComplete?.(finalResult);
-      }
 
       return;
     }

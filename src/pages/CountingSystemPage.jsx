@@ -14,6 +14,7 @@ import BlackjackQuizExercise from "../components/BlackjackQuizExercise";
 import ProbabilityQuizExercise from "../components/ProbabilityQuizExercise";
 import TableSimulationExercise from "../components/TableSimulationExercise";
 import ProgressSyncStatus from "../components/ProgressSyncStatus";
+import { createSessionResult } from "../utils/sessionResult";
 
 import useCourseProgress from "../hooks/useCourseProgress";
 
@@ -171,43 +172,69 @@ export default function CountingSystemPage({ systemId }) {
     scrollToTop();
   }
 
-  function handleLevelComplete(levelId) {
-    return saveProgress((previous) => completeLevel(previous, levelId));
-  }
-
-  function handleRunningCountResult(levelId, result) {
-    if (!result || result.systemId !== systemId) {
-      return;
-    }
-
-    return saveProgress((previous) =>
-      registerRunningCountResult(previous, levelId, result),
-    );
-  }
-
-  function handleQuizResult(levelId, result) {
+  function handleExerciseResult(levelId, result) {
     const level = getLevel(levelId);
 
     if (
       !level ||
       !result ||
-      !QUIZ_COMPONENTS[level.type] ||
-      result.type !== level.type ||
-      result.systemId !== systemId ||
-      result.levelId !== levelId ||
-      result.passed !== true ||
-      result.total !== level.questionCount ||
-      !Number.isInteger(result.correct) ||
-      result.correct > result.total ||
-      result.correct <
-        Math.ceil((level.questionCount * level.minimumAccuracy) / 100) ||
-      !Number.isFinite(result.accuracy) ||
-      result.accuracy < level.minimumAccuracy
+      !result.sessionId ||
+      result.systemId !== systemId
     ) {
       return;
     }
 
-    return handleLevelComplete(levelId);
+    let session;
+
+    try {
+      session = createSessionResult(
+        systemId,
+        levelId,
+        result,
+        result.sessionId,
+      );
+    } catch (error) {
+      console.error("Risultato non valido:", error);
+
+      return;
+    }
+
+    if (level.type === "running-count") {
+      return saveProgress(
+        (previous) => registerRunningCountResult(previous, levelId, result),
+        session,
+      );
+    }
+
+    if (level.type === "recognition") {
+      const passed =
+        result.type === "recognition" &&
+        result.passed === true &&
+        result.totalCards === level.cardCount &&
+        session.accuracy >= level.minimumAccuracy &&
+        session.correct >=
+          Math.ceil((session.total * level.minimumAccuracy) / 100);
+
+      return saveProgress(
+        (previous) => (passed ? completeLevel(previous, levelId) : previous),
+        session,
+      );
+    }
+
+    const passed =
+      Boolean(QUIZ_COMPONENTS[level.type]) &&
+      result.type === level.type &&
+      result.levelId === levelId &&
+      result.passed === true &&
+      session.total === level.questionCount &&
+      session.correct >=
+        Math.ceil((level.questionCount * level.minimumAccuracy) / 100) &&
+      session.accuracy >= level.minimumAccuracy;
+
+    return saveProgress(
+      (previous) => (passed ? completeLevel(previous, levelId) : previous),
+      session,
+    );
   }
 
   const syncStatus = (
@@ -230,7 +257,7 @@ export default function CountingSystemPage({ systemId }) {
           systemId={systemId}
           cardCount={activeLevel.cardCount}
           onBack={closeExercise}
-          onComplete={() => handleLevelComplete(activeLevel.id)}
+          onComplete={(result) => handleExerciseResult(activeLevel.id, result)}
         />
       </div>
     );
@@ -249,9 +276,7 @@ export default function CountingSystemPage({ systemId }) {
           level={activeLevel}
           earnedStars={getLevelStars(progress, activeLevel.id)}
           onBack={closeExercise}
-          onComplete={(result) =>
-            handleRunningCountResult(activeLevel.id, result)
-          }
+          onComplete={(result) => handleExerciseResult(activeLevel.id, result)}
         />
       </div>
     );
@@ -271,7 +296,7 @@ export default function CountingSystemPage({ systemId }) {
           systemId={systemId}
           level={activeLevel}
           onBack={closeExercise}
-          onComplete={(result) => handleQuizResult(activeLevel.id, result)}
+          onComplete={(result) => handleExerciseResult(activeLevel.id, result)}
         />
       </div>
     );

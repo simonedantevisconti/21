@@ -3,6 +3,8 @@ import { useState } from "react";
 import PlayingCard from "./PlayingCard";
 import ProgressBar from "./ProgressBar";
 
+import useSessionReporter from "../hooks/useSessionReporter";
+
 import {
   createBlackjackQuestions,
   evaluateBlackjackAnswer,
@@ -35,6 +37,7 @@ export default function BlackjackQuizExercise({
   const [answers, setAnswers] = useState([]);
 
   const [result, setResult] = useState(null);
+  useSessionReporter(result, onComplete);
 
   const [startedAt, setStartedAt] = useState(null);
 
@@ -96,10 +99,6 @@ export default function BlackjackQuizExercise({
 
     setResult(finalResult);
     setStatus("finished");
-
-    if (finalResult.passed) {
-      onComplete?.(finalResult);
-    }
   }
 
   function handleBack() {

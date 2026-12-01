@@ -1,0 +1,92 @@
+.recent-sessions {
+  display: grid;
+  gap: 12px;
+}
+
+.recent-session {
+  padding: 20px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recent-session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.recent-session-info {
+  min-width: 0;
+}
+
+.recent-session-info h3 {
+  font-size: 19px;
+  color: var(--color-text);
+  margin-bottom: 5px;
+}
+
+.recent-session-info p {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-transform: capitalize;
+}
+
+.recent-session-accuracy {
+  font-family: var(--font-title);
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+.recent-session-accuracy.passed,
+.recent-session-passed {
+  color: var(--color-success);
+}
+
+.recent-session-accuracy.failed,
+.recent-session-failed {
+  color: var(--color-error);
+}
+
+.recent-session-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.recent-session-date {
+  border-top: 1px solid var(--color-border);
+  padding-top: 10px;
+
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.recent-sessions-error {
+  color: var(--color-error);
+}
+
+@media (max-width: 480px) {
+  .recent-session {
+    padding: 16px;
+  }
+
+  .recent-session-accuracy {
+    font-size: 26px;
+  }
+
+  .recent-session-details {
+    gap: 12px;
+    font-size: 11px;
+  }
+}

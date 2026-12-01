@@ -4,6 +4,8 @@ import useAuth from "./useAuth";
 
 import { createCourseProgress } from "../utils/courseProgress";
 
+import { saveTrainingSession } from "../firebase/sessionService";
+
 import {
   subscribeToCourseProgress,
   updateCourseProgress,
@@ -63,19 +65,26 @@ export default function useCourseProgress(systemId) {
   }, [uid, systemId, reloadKey]);
 
   const saveProgress = useCallback(
-    async (updater) => {
+    async (updater, session = null) => {
       if (!uid) return false;
 
       setPendingWrites((previous) => previous + 1);
 
       try {
-        await updateCourseProgress(uid, systemId, updater);
+        if (session) {
+          await saveTrainingSession(uid, session, updater);
+        } else {
+          await updateCourseProgress(uid, systemId, updater);
+        }
 
         return true;
       } catch (error) {
         console.error("Errore salvataggio progressi:", error);
 
-        failedUpdates.current.push(updater);
+        failedUpdates.current.push({
+          updater,
+          session,
+        });
 
         if (active.current) {
           setWriteError("Progressi non salvati. Riprova.");
@@ -98,8 +107,8 @@ export default function useCourseProgress(systemId) {
 
     setWriteError("");
 
-    for (const updater of updates) {
-      await saveProgress(updater);
+    for (const update of updates) {
+      await saveProgress(update.updater, update.session);
     }
   }
 
