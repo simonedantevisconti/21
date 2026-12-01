@@ -188,3 +188,41 @@
     margin-top: 42px;
   }
 }
+
+/* Statistiche reali */
+
+.homepage-progress-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 12px;
+
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.homepage-progress-stars {
+  color: var(--color-pink);
+  font-weight: 600;
+}
+
+.homepage-progress-card {
+  display: block;
+  transition: var(--transition);
+}
+
+@media (hover: hover) {
+  .homepage-progress-card:hover {
+    border-color: var(--color-blue);
+    background-color: var(--color-surface-hover);
+  }
+}
+
+@media (min-width: 768px) {
+  .homepage-statistics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

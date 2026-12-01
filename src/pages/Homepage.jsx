@@ -1,38 +1,51 @@
-import "../styles/homepage.css";
-
-const statistics = [
-  {
-    label: "Precisione",
-    value: "0%",
-    color: "blue",
-  },
-  {
-    label: "Carte analizzate",
-    value: "0",
-    color: "pink",
-  },
-  {
-    label: "Livelli completati",
-    value: "0",
-    color: "pink",
-  },
-  {
-    label: "Tempo di studio",
-    value: "0m",
-    color: "blue",
-  },
-];
+import { Link } from "react-router-dom";
 
 import RecentSessions from "../components/RecentSessions";
 
-const courses = [
-  { name: "Hi-Lo", progress: 0 },
-  { name: "Hi-Opt I", progress: 0 },
-  { name: "Hi-Opt II", progress: 0 },
-  { name: "Zen Count", progress: 0 },
-];
+import useDashboardStatistics from "../hooks/useDashboardStatistics";
+
+import { formatStudyTime } from "../utils/dashboardStatistics";
+
+import "../styles/homepage.css";
 
 export default function Homepage() {
+  const { statistics, loading, error, retry } = useDashboardStatistics();
+
+  const numberFormatter = new Intl.NumberFormat("it-IT");
+
+  const cards = [
+    {
+      label: "Precisione",
+      value: statistics.totalAnswers > 0 ? `${statistics.accuracy}%` : "—",
+      color: "blue",
+    },
+    {
+      label: "Carte analizzate",
+      value: numberFormatter.format(statistics.cardsAnalyzed),
+      color: "pink",
+    },
+    {
+      label: "Livelli completati",
+      value: `${statistics.completedLevels}/${statistics.totalLevels}`,
+      color: "pink",
+    },
+    {
+      label: "Tempo di studio",
+      value: formatStudyTime(statistics.totalDuration),
+      color: "blue",
+    },
+    {
+      label: "Allenamenti",
+      value: numberFormatter.format(statistics.totalSessions),
+      color: "blue",
+    },
+    {
+      label: "Stelle ottenute",
+      value: `${statistics.earnedStars}/${statistics.totalStars}`,
+      color: "pink",
+    },
+  ];
+
   return (
     <div className="homepage container">
       <section className="homepage-intro">
@@ -43,51 +56,88 @@ export default function Homepage() {
         <p>Monitora i tuoi allenamenti e i tuoi progressi.</p>
       </section>
 
-      <section
-        className="homepage-statistics"
-        aria-label="Statistiche personali"
-      >
-        {statistics.map((stat) => (
-          <article className="homepage-stat-card" key={stat.label}>
-            <strong className={`homepage-stat-value ${stat.color}`}>
-              {stat.value}
-            </strong>
+      {loading ? (
+        <div className="homepage-empty-state" role="status">
+          <span className="homepage-empty-icon">♠</span>
 
-            <span className="homepage-stat-label">{stat.label}</span>
-          </article>
-        ))}
-      </section>
+          <h3>Caricamento statistiche</h3>
 
-      <section className="homepage-section">
-        <h2>I tuoi progressi</h2>
-
-        <div className="homepage-progress-list">
-          {courses.map((course) => (
-            <article className="homepage-progress-card" key={course.name}>
-              <div className="homepage-progress-header">
-                <h3>{course.name}</h3>
-                <span>{course.progress}%</span>
-              </div>
-
-              <div
-                className="homepage-progress-track"
-                role="progressbar"
-                aria-label={`Progressi ${course.name}`}
-                aria-valuenow={course.progress}
-                aria-valuemin={0}
-                aria-valuemax={100}
-              >
-                <div
-                  className="homepage-progress-fill"
-                  style={{
-                    width: `${course.progress}%`,
-                  }}
-                />
-              </div>
-            </article>
-          ))}
+          <p>Recupero dei tuoi progressi...</p>
         </div>
-      </section>
+      ) : error ? (
+        <div className="homepage-empty-state">
+          <h3>Errore di sincronizzazione</h3>
+
+          <p>{error}</p>
+
+          <button type="button" className="btn btn-primary" onClick={retry}>
+            Riprova
+          </button>
+        </div>
+      ) : (
+        <>
+          <section
+            className="homepage-statistics"
+            aria-label="Statistiche personali"
+          >
+            {cards.map((stat) => (
+              <article className="homepage-stat-card" key={stat.label}>
+                <strong className={`homepage-stat-value ${stat.color}`}>
+                  {stat.value}
+                </strong>
+
+                <span className="homepage-stat-label">{stat.label}</span>
+              </article>
+            ))}
+          </section>
+
+          <section className="homepage-section">
+            <h2>I tuoi progressi</h2>
+
+            <div className="homepage-progress-list">
+              {statistics.courses.map((course) => (
+                <Link
+                  to={`/${course.id}`}
+                  className="homepage-progress-card"
+                  key={course.id}
+                >
+                  <div className="homepage-progress-header">
+                    <h3>{course.name}</h3>
+
+                    <span>{course.percentage}%</span>
+                  </div>
+
+                  <div
+                    className="homepage-progress-track"
+                    role="progressbar"
+                    aria-label={`Progressi ${course.name}`}
+                    aria-valuenow={course.percentage}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                  >
+                    <div
+                      className="homepage-progress-fill"
+                      style={{
+                        width: `${course.percentage}%`,
+                      }}
+                    />
+                  </div>
+
+                  <div className="homepage-progress-details">
+                    <span>
+                      {course.completedLevels}/{course.totalLevels} livelli
+                    </span>
+
+                    <span className="homepage-progress-stars">
+                      ★ {course.earnedStars}/{course.totalStars}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
 
       <section className="homepage-section">
         <h2>Ultimi allenamenti</h2>
