@@ -3,8 +3,6 @@ import CountingExample from "./CountingExample";
 import DeckShoe from "./DeckShoe";
 import TrueCountTheory from "./TrueCountTheory";
 import AceSideCountTheory from "./AceSideCountTheory";
-import BlackjackTheory from "./BlackjackTheory";
-import ProbabilityTheory from "./ProbabilityTheory";
 
 import { RANKS, getCard } from "../data/cards";
 
@@ -15,6 +13,33 @@ import { getCountingTheory } from "../data/theory";
 import { formatCount } from "../utils/counting";
 
 import "../styles/counting-theory.css";
+
+const METHOD_DETAILS = {
+  "hi-lo": {
+    "memory": "Tre gruppi: 2–6 positivi, 7–9 neutri, 10–A negativi. L'asso è già incluso nel conteggio principale.",
+    "example": "2, 4, 6, 7, K, A: +1 +1 +1 +0 −1 −1 = +1. Con 2 mazzi rimanenti, TC = +0,5.",
+    "interpretation": "Il conteggio positivo indica che sono state osservate relativamente più carte con peso positivo. Non indica quante figure o assi restano esattamente.",
+    "error": "Non attribuire valore zero all'asso o al 2: sono le differenze fondamentali rispetto a Hi-Opt I."
+  },
+  "hi-opt-1": {
+    "memory": "3–6 valgono +1; 2, 7–9 e A valgono zero; 10 e figure valgono −1. Gli assi si possono registrare separatamente.",
+    "example": "2, 4, 6, 7, K, A: 0 +1 +1 +0 −1 +0 = +1. Con 2 mazzi rimanenti, TC = +0,5; è stato osservato anche un asso.",
+    "interpretation": "Il conteggio principale non registra direttamente gli assi. In un modello con due mazzi rimanenti ci si attendono in media otto assi; il confronto con quelli effettivamente non osservati descrive la composizione.",
+    "error": "Non trasferire il valore dell'asso nel Running Count. Il conteggio separato non è una correzione universale del TC."
+  },
+  "hi-opt-2": {
+    "memory": "2, 3, 6, 7 valgono +1; 4 e 5 valgono +2; 8, 9 e A valgono zero; 10 e figure valgono −2.",
+    "example": "2, 4, 6, 7, K, A: +1 +2 +1 +1 −2 +0 = +3. Con 2 mazzi rimanenti, TC = +1,5; è stato osservato un asso.",
+    "interpretation": "I pesi multipli producono una scala diversa da Hi-Lo e Hi-Opt I. La frequenza degli assi rimane un'informazione separata; un TC di +2 non equivale automaticamente a quello degli altri sistemi.",
+    "error": "Ricorda che il 6 vale +1 e non +2, mentre il 7 è positivo. Non confondere gli assi con le figure."
+  },
+  "zen-count": {
+    "memory": "2, 3, 7 valgono +1; 4, 5, 6 valgono +2; 8 e 9 valgono zero; A vale −1; 10 e figure valgono −2.",
+    "example": "2, 4, 6, 7, K, A: +1 +2 +2 +1 −2 −1 = +3. Con 2 mazzi rimanenti, il TC per mazzo usato nell'app è +1,5.",
+    "interpretation": "L'asso è già incluso con un peso diverso dalle figure. Esistono convenzioni di normalizzazione differenti; nell'app usiamo sempre il conteggio per mazzo e non mescoliamo scale diverse.",
+    "error": "Il 6 vale +2, a differenza di Hi-Opt II. L'asso vale −1, non zero o −2."
+  }
+};
 
 const VALUE_ORDER = [2, 1, 0, -1, -2];
 
@@ -215,9 +240,45 @@ export default function CountingTheory({ systemId, onStart }) {
 
       <AceSideCountTheory systemId={systemId} />
 
-      <BlackjackTheory />
+      <section className="theory-section">
+        <h2>Applicazione del metodo: {system.name}</h2>
 
-      <ProbabilityTheory />
+        <div className="theory-note">
+          <h3>Memorizzazione</h3>
+          <p>{METHOD_DETAILS[systemId].memory}</p>
+          <h3>Esempio specifico</h3>
+          <p>{METHOD_DETAILS[systemId].example}</p>
+          <h3>Interpretazione del conteggio</h3>
+          <p>{METHOD_DETAILS[systemId].interpretation}</p>
+          <h3>Errore da evitare</h3>
+          <p>{METHOD_DETAILS[systemId].error}</p>
+        </div>
+      </section>
+
+      <section className="theory-section">
+        <h2>Puntate virtuali, valore atteso e rischio</h2>
+
+        <div className="theory-note">
+          <p>
+            Il conteggio descrive la composizione delle carte, non determina
+            direttamente la probabilità di vincere una mano. Non esiste una
+            conversione universale da True Count a vantaggio matematico.
+          </p>
+          <p>
+            Il valore atteso dipende dalle probabilità dei diversi esiti,
+            dalle regole e dai pagamenti. In un modello ipotetico con due
+            esiti equipagati, probabilità di vittoria del 48% e perdita del
+            52%, una posta virtuale fissa di 10 crediti ha valore atteso
+            pari a 0,48 × 10 − 0,52 × 10 = −0,4 crediti.
+          </p>
+          <p>
+            Una posta più grande aumenta l'esposizione alle perdite senza
+            cambiare la probabilità degli esiti. Anche un valore atteso
+            positivo non garantisce un guadagno. Gli esempi sono didattici,
+            non stime di un tavolo reale né indicazioni di puntata.
+          </p>
+        </div>
+      </section>
 
       <section className="theory-section">
         <h2>Consigli per allenarti</h2>
